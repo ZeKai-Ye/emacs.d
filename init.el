@@ -9,7 +9,9 @@
 ;; Produce backtraces when errors occur: can be helpful to diagnose startup issues
 ;;(setq debug-on-error t)
 
-;; [startup-trim] 已去掉 Emacs 版本自检（本机固定用 Emacs 31）
+(let ((minver "28.1"))
+  (when (version< emacs-version minver)
+    (error "Your Emacs is too old -- this config requires v%s or higher" minver)))
 
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 (require 'init-benchmarking) ;; Measure startup time
@@ -17,32 +19,53 @@
 (defconst *spell-check-support-enabled* nil) ;; Enable with t if you prefer
 (defconst *is-a-mac* (eq system-type 'darwin))
 
+;; === 本地自写的包（不在这个仓库里）===
+;; Windows 上在 E:/opencode-playfield/projects；其他机器默认找 ~/opencode-playfield/projects，
+;; 也可以用环境变量 EMACS_LOCAL_PROJECTS 指定别的位置。
+;; 目录不存在就跳过，不会让启动中断。
+(defvar zk/local-projects-dir
+  (or (getenv "EMACS_LOCAL_PROJECTS")
+      (if (eq system-type 'windows-nt)
+          "E:/opencode-playfield/projects"
+        (expand-file-name "~/opencode-playfield/projects")))
+  "Directory holding personal elisp projects not kept in this repo.")
+
+(defun zk/require-local (feature subdir)
+  "Add SUBDIR of `zk/local-projects-dir' to `load-path' and require FEATURE.
+Return non-nil if FEATURE was loaded; otherwise log a message and return nil."
+  (let ((dir (expand-file-name subdir zk/local-projects-dir)))
+    (if (and (file-directory-p dir)
+             (progn (add-to-list 'load-path dir)
+                    (require feature nil t)))
+        t
+      (message "[local] 跳过 %s（没找到 %s）" feature dir)
+      nil)))
+
 ;; === nga-reader ===
-(add-to-list 'load-path "E:/opencode-playfield/projects/nga-reader/lisp")
-(require 'nga-reader)
-(keymap-set global-map "C-c g" #'nga-reader)
+(when (zk/require-local 'nga-reader "nga-reader/lisp")
+  (global-set-key (kbd "C-c g") #'nga-reader))
 
 ;; === obfuscate-toggle ===
 ;; 一键把当前缓冲区文字显示成希腊/西里尔字母乱码（原文不动、光标 1:1、可编辑）。
 ;; 只在文本编辑缓冲区生效：Dired / REPL(comint) / eshell / term / 帮助等一律拒绝。
 ;; 注：C-c o 已被 init-org 的 org 前缀映射占用；C-c C-z 在 emacs-lisp-mode /
 ;; ielm / tuareg / sql 里被这些模式自己的本地键覆盖（那些模式里用 M-x obo-toggle）。
-(add-to-list 'load-path "E:/opencode-playfield/projects/obfuscate-toggle")
 (setq obo-key "C-c C-z")
-(require 'obfuscate-toggle)
-(keymap-set global-map "C-c C-z" #'obo-toggle)
+(when (zk/require-local 'obfuscate-toggle "obfuscate-toggle")
+  (global-set-key (kbd "C-c C-z") #'obo-toggle))
 
 ;; === dengxian-font ===
 ;; 把中文（CJK）字体统一成等线（DengXian）：汉字、中文标点、全角符号走等线，英文保持原样。
-(add-to-list 'load-path "E:/opencode-playfield/projects/dengxian-font")
-(require 'dengxian-font)
-;; 放到 init 末尾之后再启用，免得被后面的主题/字体设置覆盖；终端 frame 由终端决定字体，跳过。
-(add-hook 'after-init-hook
-          (lambda ()
-            (when (display-graphic-p) (dengxian-font-mode 1))))
-(add-hook 'server-after-make-frame-functions
-          (lambda ()
-            (when (display-graphic-p) (dengxian-font-mode 1))))
+;; 只有系统里真的装了等线字体才启用（Linux 一般没有）。
+(when (zk/require-local 'dengxian-font "dengxian-font")
+  (defun zk/maybe-enable-dengxian ()
+    (when (and (display-graphic-p)
+               (or (eq system-type 'windows-nt)
+                   (find-font (font-spec :family "DengXian"))))
+      (dengxian-font-mode 1)))
+  ;; 放到 init 末尾之后再启用，免得被后面的主题/字体设置覆盖；终端 frame 由终端决定字体，跳过。
+  (add-hook 'after-init-hook #'zk/maybe-enable-dengxian)
+  (add-hook 'server-after-make-frame-functions #'zk/maybe-enable-dengxian))
 ;; Adjust garbage collection threshold for early startup (see use of gcmh below)
 (setq gc-cons-threshold (* 128 1024 1024))
 

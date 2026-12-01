@@ -65,7 +65,10 @@
    ((zk/clangd-program) (eglot-ensure))
    ((not zk/clangd--warned)
     (setq zk/clangd--warned t)
-    (message "[C/C++] 没找到 clangd，补全/跳转不可用。在 MSYS2 CLANG64 终端运行：pacman -S mingw-w64-clang-x86_64-clang-tools-extra"))))
+    (message "[C/C++] 没找到 clangd，补全/跳转不可用。%s"
+             (if (eq system-type 'windows-nt)
+                 "在 MSYS2 CLANG64 终端运行：pacman -S mingw-w64-clang-x86_64-clang-tools-extra"
+               "Debian/Ubuntu/Mint 上运行：sudo apt install clangd")))))
 
 (with-eval-after-load 'eglot
   (add-to-list 'eglot-server-programs
@@ -78,7 +81,9 @@
                             "--function-arg-placeholders" ; 补全函数时带参数占位
                             "--header-insertion=never"  ; 补全时不自动插 #include
                             "--pch-storage=memory"
-                            "--query-driver=C:/msys64/**/bin/*"
+                            (if (eq system-type 'windows-nt)
+                                "--query-driver=C:/msys64/**/bin/*"
+                              "--query-driver=/usr/bin/*")
                             "-j=4"))))
   ;; 不记录 LSP 通信日志，减少卡顿
   (setq eglot-events-buffer-config '(:size 0 :format full))

@@ -44,8 +44,10 @@ re-downloaded in order to locate PACKAGE."
                                                        (package-desc-version a)))))))
         (if (and best (version-list-<= min-version (package-desc-version best)))
             (package-install best)
-          (if (or no-refresh (not after-init-time))
-              ;; [startup-trim] 启动期间不联网刷新包列表；缺的包请启动后 M-x package-install
+          (if (or no-refresh
+                  ;; [startup-trim] 已有包列表缓存时，启动期间不再联网刷新；
+                  ;; 新机器第一次启动（还没有缓存）照常刷新一次，把包装上
+                  (and (not after-init-time) package-archive-contents))
               (error "No version of %s >= %S is available" package min-version)
             (package-refresh-contents)
             (require-package package min-version t)))

@@ -128,9 +128,18 @@ advice for `require-package', to which ARGS are passed."
 ;;                (seq-uniq (append sanityinc/required-packages package-selected-packages))))))
 
 
-(let ((package-check-signature nil))
-  ;; 只是更新签名密钥，装不上也不该让整个启动失败
-  (maybe-require-package 'gnu-elpa-keyring-update))
+;; 旧版 Emacs 自带的 GNU ELPA 签名密钥已过期：包列表验签失败会被丢弃，
+;; 导致 GNU ELPA 上的包（diminish、corfu、vertico……）全都"找不到"。
+;; 新机器上先关掉验签刷新一次、装上 gnu-elpa-keyring-update 拿到新密钥，再正常继续。
+(unless (package-installed-p 'gnu-elpa-keyring-update)
+  (let ((package-check-signature nil))
+    (condition-case err
+        (progn
+          (unless (assq 'gnu-elpa-keyring-update package-archive-contents)
+            (package-refresh-contents)
+            (setq sanityinc/refreshed-during-startup t))
+          (package-install 'gnu-elpa-keyring-update))
+      (error (message "Couldn't install gnu-elpa-keyring-update: %S" err)))))
 
 
 (defun sanityinc/maybe-widen-package-menu-columns ()

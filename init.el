@@ -128,6 +128,7 @@
 ;; [startup-trim] (require 'init-haml)
 (require 'init-http)
 (require 'init-python)
+(require 'init-c)          ;; C/C++: clangd 补全、跳转、文档提示
 ;; [startup-trim] (require 'init-haskell)
 ;; [startup-trim] (require 'init-elm)
 ;; [startup-trim] (require 'init-purescript)

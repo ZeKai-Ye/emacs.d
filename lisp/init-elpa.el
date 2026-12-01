@@ -44,7 +44,8 @@ re-downloaded in order to locate PACKAGE."
                                                        (package-desc-version a)))))))
         (if (and best (version-list-<= min-version (package-desc-version best)))
             (package-install best)
-          (if no-refresh
+          (if (or no-refresh (not after-init-time))
+              ;; [startup-trim] 启动期间不联网刷新包列表；缺的包请启动后 M-x package-install
               (error "No version of %s >= %S is available" package min-version)
             (package-refresh-contents)
             (require-package package min-version t)))
@@ -105,12 +106,13 @@ advice for `require-package', to which ARGS are passed."
 
 
 
-(when (fboundp 'package--save-selected-packages)
-  (require-package 'seq)
-  (add-hook 'after-init-hook
-            (lambda ()
-              (package--save-selected-packages
-               (seq-uniq (append sanityinc/required-packages package-selected-packages))))))
+;; [startup-trim] 去掉：每次启动后重写 custom.el 里的 package-selected-packages
+;; (when (fboundp 'package--save-selected-packages)
+;;   (require-package 'seq)
+;;   (add-hook 'after-init-hook
+;;             (lambda ()
+;;               (package--save-selected-packages
+;;                (seq-uniq (append sanityinc/required-packages package-selected-packages))))))
 
 
 (let ((package-check-signature nil))

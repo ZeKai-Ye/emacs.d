@@ -58,3 +58,11 @@ site-lisp/package/
 /projects
 /forge-*.sqlite
 /projectile.cache
+
+# --- local additions ---
+# nga-reader 登录凭据，绝不上传
+/nga-reader/
+/server/
+/recentf.eld
+/projectile-frecency.eld
+/.emacs.desktop.lock

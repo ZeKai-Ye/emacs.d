@@ -31,6 +31,12 @@
 
 ;;; On-demand installation of packages
 
+(defvar sanityinc/optional-package-p nil
+  "Non-nil while `maybe-require-package' is trying an optional package.")
+
+(defvar sanityinc/refreshed-during-startup nil
+  "Non-nil once the package lists have been refreshed during this startup.")
+
 (defun require-package (package &optional min-version no-refresh)
   "Install given PACKAGE, optionally requiring MIN-VERSION.
 If NO-REFRESH is non-nil, the available package lists will not be
@@ -45,10 +51,14 @@ re-downloaded in order to locate PACKAGE."
         (if (and best (version-list-<= min-version (package-desc-version best)))
             (package-install best)
           (if (or no-refresh
-                  ;; [startup-trim] 已有包列表缓存时，启动期间不再联网刷新；
-                  ;; 新机器第一次启动（还没有缓存）照常刷新一次，把包装上
-                  (and (not after-init-time) package-archive-contents))
+                  ;; [startup-trim] 启动期间：可选包（maybe-require-package）缺了就跳过，
+                  ;; 不为它联网；必需包缺了才刷新，而且每次启动最多刷新一次。
+                  (and (not after-init-time)
+                       (or sanityinc/optional-package-p
+                           sanityinc/refreshed-during-startup)))
               (error "No version of %s >= %S is available" package min-version)
+            (unless after-init-time
+              (setq sanityinc/refreshed-during-startup t))
             (package-refresh-contents)
             (require-package package min-version t)))
         (package-installed-p package min-version))))
@@ -60,7 +70,8 @@ Optionally require MIN-VERSION.  If NO-REFRESH is non-nil, the
 available package lists will not be re-downloaded in order to
 locate PACKAGE."
   (condition-case err
-      (require-package package min-version no-refresh)
+      (let ((sanityinc/optional-package-p t))
+        (require-package package min-version no-refresh))
     (error
      (message "Couldn't install optional package `%s': %S" package err)
      nil)))
@@ -118,7 +129,8 @@ advice for `require-package', to which ARGS are passed."
 
 
 (let ((package-check-signature nil))
-  (require-package 'gnu-elpa-keyring-update))
+  ;; 只是更新签名密钥，装不上也不该让整个启动失败
+  (maybe-require-package 'gnu-elpa-keyring-update))
 
 
 (defun sanityinc/maybe-widen-package-menu-columns ()

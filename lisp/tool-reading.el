@@ -23,6 +23,16 @@
   :config
   (pdf-tools-install :no-query))
 
+;; 边读边记：读书笔记里 C-c n o，左边 PDF、右边笔记；PDF 里按 i 在当前页插入一条笔记，
+;; 笔记会记住对应页码，之后在笔记里移动光标，PDF 会自动翻到对应位置
+(use-package org-noter
+  :init
+  (setq org-noter-notes-search-path (list zk/notes-directory)
+        org-noter-always-create-frame nil
+        org-noter-doc-split-fraction '(0.55 . 0.45)
+        org-noter-auto-save-last-location t
+        org-noter-insert-note-no-questions t))
+
 ;; 记住每个 PDF 读到哪一页
 (use-package saveplace-pdf-view
   :after pdf-tools

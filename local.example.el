@@ -14,7 +14,9 @@
 
 ;; 目录
 ;; (setq zk/notes-directory "~/notes/")
-;; (setq zk/org-directory "~/org/")
+;; (setq zk/org-directory "~/notes/org/")   ; 默认就是这个
+;; (setq zk/blog-directory "/mnt/e/tasty-transit/src/content/blog/")  ; 博客文章目录
+;; (setq zk/blog-author "shizuku")
 ;; (setq zk/code-directories '("~/code/" "~/os-lab/"))
 
 ;; 本地开发中的包（目录不存在时自动跳过）

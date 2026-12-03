@@ -39,11 +39,7 @@
   :demand t
   :config (citar-denote-mode 1))
 
-(use-package org-noter
-  :init
-  (setq org-noter-notes-search-path (list zk/notes-directory)
-        org-noter-always-create-frame nil
-        org-noter-doc-split-fraction '(0.6 . 0.4)))
+;; org-noter 已在 tool-reading.el 里配置
 
 (provide 'tool-papers)
 ;;; tool-papers.el ends here

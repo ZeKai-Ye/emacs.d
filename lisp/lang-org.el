@@ -2,11 +2,11 @@
 ;;; Commentary:
 ;; 两个目录（都在 local.el 里可改）：
 ;;   zk/notes-directory  ~/notes/  长期笔记，用 denote 管理（每条笔记一个 .org 文件）
-;;   zk/org-directory    ~/org/    日程、待办、收集箱（inbox.org）
-;; 建议把这两个目录各自放进 git 仓库，两台机器之间同步。
+;;   zk/org-directory    ~/notes/org/  日程、待办、收集箱（inbox.org）、学习计时（study.org）
+;; 整个 ~/notes 是一个私有 git 仓库，两台机器之间同步（见 tool-notes.el）。
 ;;
 ;; 快捷键（全局）：
-;;   C-c c      快速记一条（待办 / 想法 / 读书摘录），存进 inbox.org
+;;   C-c c      快速记一条：t 待办  i 想法  r 摘录  l 实验日志  s 截止日期
 ;;   C-c a      日程与待办
 ;;   C-c n n    新建笔记          C-c n f   打开/搜索笔记
 ;;   C-c n l    插入指向另一条笔记的链接   C-c n b  哪些笔记链接到这里
@@ -60,6 +60,10 @@
            "* %?\n%U\n" :empty-lines 1)
           ("r" "读书 / 论文摘录（带出处链接）" entry (file "reading.org")
            "* %?\n%U\n来源：%a\n\n#+begin_quote\n%i\n#+end_quote\n" :empty-lines 1)
+          ("l" "实验日志：追加今天的记录（从代码里按会带上代码位置）" entry
+           (function zk/capture-lab-target)
+           "** %<%Y-%m-%d %a> %?\n- 做了什么：\n- 卡在哪：\n- 怎么解决：\n- 代码位置：%a\n"
+           :empty-lines 1)
           ("s" "课程 / 作业截止" entry (file "school.org")
            "* TODO %?\nDEADLINE: %^t\n" :empty-lines 1)))
 

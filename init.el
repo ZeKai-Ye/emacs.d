@@ -41,6 +41,7 @@
 
 ;;; 写作与学习
 (require 'lang-org)           ; Org、笔记（denote）、日程
+(require 'tool-notes)         ; 笔记模板、周复盘、学习计时、同步、发布博客
 (require 'lang-markdown)      ; Markdown 写作与预览
 (require 'tool-reading)       ; PDF / epub / devdocs / 网页
 (require 'tool-greek)         ; 古希腊语阅读（fgb）

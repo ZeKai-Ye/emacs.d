@@ -57,8 +57,16 @@
 (defvar zk/notes-directory (expand-file-name "~/notes/")
   "笔记（denote）目录。建议放进一个 git 仓库，两台机器同步。")
 
-(defvar zk/org-directory (expand-file-name "~/org/")
-  "Org 日程、收集箱目录。")
+(defvar zk/org-directory nil
+  "Org 日程、收集箱、学习计时目录；默认是笔记目录下的 org/，跟笔记一起同步。")
+
+(defvar zk/blog-directory
+  (and (file-directory-p "/mnt/e/tasty-transit/src/content/blog/")
+       "/mnt/e/tasty-transit/src/content/blog/")
+  "博客（tasty-transit）文章目录；C-c n P 发布到这里。")
+
+(defvar zk/blog-author "shizuku"
+  "博客文章默认作者（src/content/authors/ 里的文件名）。")
 
 (defvar zk/code-directories (list (expand-file-name "~/code/"))
   "代码项目所在目录，project.el 会在这些目录下找项目。")
@@ -71,6 +79,9 @@
 (let ((local (expand-file-name "local.el" user-emacs-directory)))
   (when (file-exists-p local)
     (load local nil t)))
+
+(unless zk/org-directory
+  (setq zk/org-directory (expand-file-name "org/" zk/notes-directory)))
 
 ;; 本地开发中的包：只加入 load-path，具体命令由各模块按需 autoload
 (dolist (pkg zk/local-packages)

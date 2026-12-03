@@ -47,6 +47,7 @@
 
 ;;; 编程与系统
 (require 'lang-c)             ; C/C++：clangd、编译运行、调试
+(require 'tool-xv6)           ; xv6 实验：一键启动、内核调试、评分
 (require 'tool-systems)       ; 系统学习：man、汇编查看、远程主机
 
 ;;; 以后再开（目前是占位，开之前先看文件里的说明）

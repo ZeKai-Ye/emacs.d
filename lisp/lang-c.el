@@ -1,13 +1,15 @@
 ;;; lang-c.el --- C/C++：clangd、编译运行、调试 -*- lexical-binding: t -*-
 ;;; Commentary:
-;; 依赖（Ubuntu / Mint）：sudo apt install build-essential clangd clang-format gdb cmake
+;; 依赖（Ubuntu / Mint）：sudo apt install build-essential clangd clang-format gdb cmake bear
+;; 代码风格：默认 Linux 内核风格（Tab，宽 8）；xv6 项目自动用 2 空格。
 ;;
 ;; 写代码：
 ;;   补全自动弹出，候选旁显示文档；停在符号上时底部显示函数签名
 ;;   M-.  跳到定义      M-,  跳回      M-?  查所有引用
 ;;   C-c r r  重命名    C-c r a  代码动作（自动修复等）   C-c r f  格式化
 ;;   C-c r o  头文件/源文件切换      C-c r d  打开完整文档
-;;   C-c r c  生成 compile_commands.json（多文件项目跨文件跳转需要它）
+;;   C-c r c  生成 compile_commands.json（多文件项目跨文件跳转需要它；
+;;            Makefile / autotools 项目用 bear 记录真实编译命令）
 ;;   M-g f    列出所有报错           C-c D    查 devdocs 文档
 ;; 编译运行：
 ;;   F5   编译并运行（没有 Makefile/CMake 时自动带上同目录的其他源文件）
@@ -45,6 +47,8 @@
                     "--function-arg-placeholders"
                     "--header-insertion=never"
                     "--pch-storage=memory"
+                    ;; 让 clangd 能从交叉编译器（xv6 用的 riscv64 gcc）拿到系统头文件
+                    "--query-driver=/usr/bin/*gcc*,/usr/bin/*g++*,/usr/bin/riscv64-linux-gnu-*"
                     "-j=2"))))
 
 (defun zk/c-eglot-ensure ()
@@ -55,9 +59,28 @@
       (put 'zk/c-eglot-ensure 'warned t)
       (message "[C/C++] 没找到 clangd：sudo apt install clangd"))))
 
-;;; 代码风格：4 空格缩进，K&R 风格；项目里有 .clang-format 时 C-c r f 按它格式化
-(setq-default c-basic-offset 4)
-(setq c-default-style '((java-mode . "java") (awk-mode . "awk") (other . "k&r")))
+;;; 代码风格：默认 Linux 内核风格（Tab 缩进，宽 8），和 erofs-utils 等内核相关项目一致。
+;; 个别项目自动用它自己的风格（见下面的 `zk/c-project-styles'），比如 xv6 是 2 空格。
+;; 项目里有 .clang-format 时，C-c r f 按它格式化。
+(setq c-default-style '((java-mode . "java") (awk-mode . "awk") (other . "linux")))
+
+(defvar zk/c-project-styles
+  '(("kernel/riscv.h" . (:offset 2 :tabs nil))   ; xv6
+    (".clang-format"  . nil))                     ; 有 .clang-format 的项目：保持默认，交给格式化
+  "项目标志文件 → 缩进风格。第一个匹配上的生效；nil 表示用默认的内核风格。")
+
+(defun zk/c-apply-style ()
+  "按所在项目设置缩进：默认内核风格，匹配 `zk/c-project-styles' 的项目用它自己的。"
+  (let* ((match (and buffer-file-name
+                     (cl-find-if (lambda (e) (locate-dominating-file buffer-file-name (car e)))
+                                 zk/c-project-styles)))
+         (style (cdr match))
+         (offset (or (plist-get style :offset) 8))
+         (tabs (if style (plist-get style :tabs) t)))
+    (setq-local c-basic-offset offset
+                c-ts-mode-indent-offset offset
+                indent-tabs-mode tabs
+                tab-width 8)))
 
 ;;; tree-sitter：装好语法后自动用 c-ts-mode / c++-ts-mode（高亮更准）
 ;; M-x zk/treesit-install-grammars 一次性安装（需要 gcc 和 git）。
@@ -89,8 +112,7 @@
       (add-to-list 'major-mode-remap-alist m)))
   (when (treesit-language-available-p 'cmake)
     (add-to-list 'auto-mode-alist '("\\(?:CMakeLists\\.txt\\|\\.cmake\\)\\'" . cmake-ts-mode)))
-  (setq c-ts-mode-indent-offset 4
-        c-ts-mode-indent-style 'k&r))
+  (setq c-ts-mode-indent-style 'linux))
 
 ;;; 编译
 (use-package compile
@@ -226,8 +248,25 @@
   "为 ROOT 生成 compile_commands.json，供 clangd 索引整个项目。"
   (interactive (list (read-directory-name "项目根目录: " (zk/c-project-root))))
   (setq root (file-name-as-directory (expand-file-name root)))
-  (if (and (file-exists-p (expand-file-name "CMakeLists.txt" root))
-           (executable-find "cmake"))
+  (cond
+   ;; Makefile / autotools 项目（xv6、erofs-utils 等）：用 bear 记录真实的编译命令，最准确
+   ((and (executable-find "bear")
+         (not (file-exists-p (expand-file-name "CMakeLists.txt" root)))
+         (cl-some (lambda (f) (file-exists-p (expand-file-name f root)))
+                  '("Makefile" "makefile" "configure" "autogen.sh")))
+    (let* ((default-directory root)
+           (xv6 (file-exists-p (expand-file-name "kernel/riscv.h" root)))
+           (cmd (cond
+                 (xv6 "make clean && bear -- make kernel/kernel fs.img")
+                 ((file-exists-p (expand-file-name "Makefile" root))
+                  "bear -- make -B -j$(nproc)")
+                 ((file-exists-p (expand-file-name "configure" root))
+                  "./configure && bear -- make -j$(nproc)")
+                 (t "./autogen.sh && ./configure && bear -- make -j$(nproc)"))))
+      (compilation-start cmd nil (lambda (_) "*bear compile_commands*"))
+      (message "正在用 bear 重新编译并记录编译命令，完成后 M-x eglot-reconnect")))
+   ((and (file-exists-p (expand-file-name "CMakeLists.txt" root))
+         (executable-find "cmake"))
       ;; CMake：必须用 Ninja / Makefiles 生成器，Visual Studio 生成器不支持导出
       (let* ((default-directory root)
              (gen (cond ((executable-find "ninja") "Ninja")
@@ -241,11 +280,12 @@
                     (lambda (_buf status)
                       (when (string-prefix-p "finished" status)
                         (message "compile_commands.json 已生成（CMake），重新打开文件或 M-x eglot-reconnect 生效")))
-                    nil t)))
+                    nil t))))
+   (t
     (let ((n (zk/c--write-compile-commands root)))
       (zk/c--reconnect-eglot)
       (message "已为 %d 个源文件生成 %scompile_commands.json，clangd 会在后台索引整个项目"
-               n (abbreviate-file-name root)))))
+               n (abbreviate-file-name root))))))
 
 (defvar zk/c--hinted-roots nil)
 
@@ -320,6 +360,7 @@
 
 (defun zk/c-setup ()
   "C/C++ 缓冲区的本地设置。"
+  (zk/c-apply-style)
   (zk/c-set-compile-command)
   (zk/c-maybe-hint-compile-commands)
   (local-set-key (kbd "C-c r o") #'ff-find-other-file)

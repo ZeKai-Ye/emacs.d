@@ -1,0 +1,40 @@
+# 包和缓存
+/elpa-*/
+/eln-cache/
+/package-quickstart.el
+/package-quickstart.elc
+/var/
+/tree-sitter/
+/transient/
+/url/
+/eshell/
+/auto-save-list/
+/server/
+/devdocs/
+
+# 运行时状态
+/custom.el
+/history
+/recentf
+/places
+/bookmarks
+/projects
+/tramp
+/org-persist/
+/startup-profile.txt
+*.elc
+*~
+
+# 每台机器自己的设置
+/local.el
+
+# rime 运行时生成的文件（只保留 *.custom.yaml 等配置）
+/rime/build/
+/rime/*.userdb/
+/rime/installation.yaml
+/rime/user.yaml
+/rime/sync/
+
+# 版权原因不上传
+/fgb-data/
+/fonts/

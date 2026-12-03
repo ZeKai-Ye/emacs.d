@@ -1,0 +1,161 @@
+#+TITLE: Lesson 1 — The Alphabet and the Sounds of Attic Greek
+#+COURSE_LESSON: 1
+#+STARTUP: showall
+
+[[file:../syllabus.org][Syllabus]] · [[file:lesson-02.org][Next lesson →]]
+
+* Goals
+- Recognise, write and pronounce the 24 letters.
+- Read breathings, diphthongs and the iota subscript.
+- Read aloud and transliterate the names of the main characters of the /Anabasis/.
+
+* Grammar
+
+** 1. The alphabet
+
+The pronunciation given here is the /restored Attic/ pronunciation of Athens in
+the late 5th century BC, as reconstructed by W. S. Allen (/Vox Graeca/). Modern
+Greek pronunciation is different. Many teachers use a simplified "Erasmian"
+version of the restored sound. Whichever you choose, be consistent: the
+important thing is to keep every letter distinct.
+
+| Letter | Name    | Translit. | Restored sound   | As in…                          |
+|--------+---------+-----------+------------------+---------------------------------|
+| Α α    | ἄλφα    | a         | [a] / [aː]       | /father/ (short or long)          |
+| Β β    | βῆτα    | b         | [b]              | /b/ed                             |
+| Γ γ    | γάμμα   | g         | [g]; [ŋ] before γ κ χ ξ | /g/o; a/ng/el (ἄγγελος = angelos) |
+| Δ δ    | δέλτα   | d         | [d]              | /d/og                             |
+| Ε ε    | εἶ, ἒ ψιλόν | e     | [e] (short)      | p/e/t                             |
+| Ζ ζ    | ζῆτα    | z         | [zd]             | wi/sd/om                          |
+| Η η    | ἦτα     | ē         | [ɛː] (long)      | French /tête/, held long          |
+| Θ θ    | θῆτα    | th        | [tʰ]             | /t/op, with a puff of air (not "th"!) |
+| Ι ι    | ἰῶτα    | i         | [i] / [iː]       | b/ee/t                            |
+| Κ κ    | κάππα   | k / c     | [k]              | s/k/y (no puff)                   |
+| Λ λ    | λάμβδα  | l         | [l]              | /l/ip                             |
+| Μ μ    | μῦ      | m         | [m]              | /m/e                              |
+| Ν ν    | νῦ      | n         | [n]              | /n/o                              |
+| Ξ ξ    | ξεῖ, ξῖ | x         | [ks]             | a/x/e                             |
+| Ο ο    | οὖ, ὂ μικρόν | o    | [o] (short)      | French /eau/, but short           |
+| Π π    | πεῖ, πῖ | p         | [p]              | s/p/in (no puff)                  |
+| Ρ ρ    | ῥῶ      | r         | [r] (trilled)    | Italian /r/                       |
+| Σ σ ς  | σίγμα   | s         | [s]; [z] before β γ δ μ | /s/it                    |
+| Τ τ    | ταῦ     | t         | [t]              | s/t/op (no puff)                  |
+| Υ υ    | ὖ, ὖ ψιλόν | y / u  | [y] / [yː]       | French /u/, German /ü/              |
+| Φ φ    | φεῖ, φῖ | ph        | [pʰ]             | /p/ot, with a puff (not "f"!)     |
+| Χ χ    | χεῖ, χῖ | ch / kh   | [kʰ]             | /k/ite, with a puff               |
+| Ψ ψ    | ψεῖ, ψῖ | ps        | [ps]             | la/ps/e                           |
+| Ω ω    | ὦ, ὦ μέγα | ō       | [ɔː] (long)      | s/aw/, held long                  |
+
+Points to notice:
+- *Three kinds of stops.* π τ κ are plain; φ θ χ are /aspirated/ (followed by a
+  puff of breath); β δ γ are voiced. Keeping the three series apart matters,
+  because Greek grammar constantly moves consonants between them.
+- *Two letters for e, two for o.* ε and ο are always short. η and ω are always
+  long. α ι υ can be short or long; dictionaries mark long ones with a macron:
+  ᾱ ῑ ῡ.
+- *Sigma.* Write ς at the end of a word and σ everywhere else: σοφός, Κῦρος.
+- *Double consonants.* ζ ξ ψ each count as two consonants (this matters for
+  syllable length, Lesson 2).
+
+** 2. Diphthongs
+
+| Diphthong | Restored sound | Example |
+|-----------+----------------+---------|
+| αι | [ai̯], as in /aisle/        | καί |
+| ει | [eː], a long closed e   | εἰς |
+| οι | [oi̯], as in /oil/          | οἱ |
+| ου | [oː] → [uː] (moving to /food/ in this period) | οὐ |
+| υι | [yi̯]                    | υἱός |
+| αυ | [au̯], as in /out/          | αὐτός |
+| ευ | [eu̯], e + u in one syllable | φεύγω |
+| ηυ | [ɛːu̯]                   | ηὗρον |
+
+*Iota subscript.* In the long diphthongs ᾱι, ηι, ωι, the iota is written
+/under/ the vowel: ᾳ ῃ ῳ. In the classical period the iota was still
+pronounced. Next to a capital it is written beside the letter (adscript): ᾼ ῌ ῼ.
+
+** 3. Breathings
+
+Every word that begins with a vowel or diphthong carries a breathing mark:
+- *Rough breathing* (ʽ) = [h]: ὁ /ho/, ἡμέρα /hēmera/, Ἕλλην /Hellēn/.
+- *Smooth breathing* (ʼ) = no sound: ἐν /en/, ἀρχή /archē/.
+
+On a diphthong the breathing stands on the second vowel: αὐτός, οἱ, εἰς.
+On a capital it stands before the letter: Ἀρταξέρξης. Initial ρ and υ always
+take the rough breathing: ῥήτωρ (/rhētōr/), ὑπό (/hypo/).
+
+** 4. Punctuation
+
+| Mark | Meaning |
+|------+---------|
+| ,    | comma (as in English) |
+| .    | full stop |
+| ·    | raised dot = colon or semicolon |
+| ;    | *question mark* |
+| ’    | elision: a short final vowel dropped before a vowel, e.g. ἀλλ’ ἐγώ |
+
+Ancient texts had no lower-case letters, accents or punctuation. All of these
+were added by later scholars and printers.
+
+* Vocabulary
+
+| Word | Meaning | Notes |
+|------+---------+-------|
+| καί | and; also, even | DCC #3 |
+| Κῦρος, -ου, ὁ | Cyrus (the Younger), son of Darius II | hero of /Anabasis/ Book 1 |
+| Δαρεῖος, -ου, ὁ | Darius (II), King of Persia | |
+| Ἀρταξέρξης, -ου, ὁ | Artaxerxes (II), elder son of Darius | |
+| Ξενοφῶν, -ῶντος, ὁ | Xenophon of Athens, the author | |
+| Ἕλλην, -ηνος, ὁ | a Greek; οἱ Ἕλληνες the Greeks | cf. Hellenic |
+
+The forms after the comma (=-ου, ὁ=) are the genitive ending and the article,
+which shows the gender. You will learn to use them in Lesson 4. For now, just
+read them.
+
+* Reading: the cast of the /Anabasis/
+
+Read each name aloud, then transliterate it into Latin letters.
+
+1. Δαρεῖος
+2. Παρύσατις (Darius' wife, the queen mother)
+3. Ἀρταξέρξης
+4. Κῦρος
+5. Τισσαφέρνης (a Persian satrap, Cyrus' enemy)
+6. Κλέαρχος (a Spartan general)
+7. Ξενοφῶν
+8. Ἕλληνες
+9. Σάρδεις (Sardis, Cyrus' capital in Lydia)
+10. Βαβυλών
+11. Εὐφράτης
+12. Ἀθῆναι (Athens)
+
+* Exercises
+
+** A. Transliterate
+1. ἄγγελος  2. θεός  3. ψυχή  4. φίλος  5. χώρα  6. ξένος  7. ῥήτωρ  8. ὑπό
+
+** B. Write in Greek letters (with breathings)
+1. hippos  2. logos  3. hēmera  4. polemos  5. strategos (with η)  6. Hellas  7. archē  8. hoplitēs (with ῑ)
+
+** C. Which consonant is aspirated, which is plain, which is voiced?
+Sort these letters: π, φ, β, τ, θ, δ, κ, χ, γ.
+
+** Answers
+:PROPERTIES:
+:VISIBILITY: folded
+:END:
+*Reading.* 1. Dareios 2. Parysatis 3. Artaxerxēs 4. Kyros 5. Tissaphernēs
+6. Klearchos 7. Xenophōn 8. Hellēnes 9. Sardeis 10. Babylōn 11. Euphratēs
+12. Athēnai
+
+*A.* 1. angelos (γγ = ng) 2. theos 3. psychē 4. philos 5. chōra 6. xenos
+7. rhētōr 8. hypo
+
+*B.* 1. ἵππος 2. λόγος 3. ἡμέρα 4. πόλεμος 5. στρατηγός 6. Ἑλλάς 7. ἀρχή 8. ὁπλίτης
+
+*C.* Plain: π τ κ. Aspirated: φ θ χ. Voiced: β δ γ.
+
+* Going further
+- White, /First Greek Book/, [[file:../../fgb-data/lessons/fgb-01.org][Lesson 1: The Greek Alphabet]].
+- Smyth §§1–29 (letters, vowels, diphthongs, breathings, consonants).
+- Allen, /Vox Graeca/, ch. 1–3, if you want the evidence behind the pronunciation.

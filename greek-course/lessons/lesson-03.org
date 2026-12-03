@@ -1,0 +1,143 @@
+#+TITLE: Lesson 3 — The Verb: Present Active Indicative
+#+COURSE_LESSON: 3
+#+STARTUP: showall
+
+[[file:lesson-02.org][← Previous lesson]] · [[file:../syllabus.org][Syllabus]] · [[file:lesson-04.org][Next lesson →]]
+
+* Goals
+- Understand what a Greek verb form tells you: person, number, tense, voice, mood.
+- Conjugate any regular ω-verb in the present active indicative, and form its infinitive.
+- Read and write simple sentences with negation.
+
+* Grammar
+
+** 1. What a verb form encodes
+
+A Greek finite verb carries five pieces of information in its ending and
+stem:
+
+| Category | Values (all of them; we start with the ones in bold)                 |
+|----------+----------------------------------------------------------------------|
+| person   | *1st, 2nd, 3rd*                                                        |
+| number   | *singular, plural* (and a rare dual)                                    |
+| tense    | *present*, imperfect, future, aorist, perfect, pluperfect, future perfect |
+| voice    | *active*, middle, passive                                               |
+| mood     | *indicative*, subjunctive, optative, imperative (+ infinitive, participle) |
+
+The ending already shows the subject, so a pronoun is not needed: λύω "I
+loose", λύομεν "we loose".
+
+** 2. The present active indicative of λύω, "loose, release"
+
+| Person | Singular |                    | Plural      |                        |
+|--------+----------+--------------------+-------------+------------------------|
+| 1st    | λύω      | I loose            | λύομεν      | we loose               |
+| 2nd    | λύεις    | you (sg.) loose    | λύετε       | you (pl.) loose        |
+| 3rd    | λύει     | he/she/it looses   | λύουσι(ν)   | they loose             |
+
+*Infinitive:* λύειν "to loose".
+
+*How the forms are built.* stem λυ- + thematic vowel (ο before μ and ν,
+otherwise ε) + personal ending:
+
+| λυ-ω | λυ-εις | λυ-ει | λυ-ο-μεν | λυ-ε-τε | λυ-ουσι |
+
+In the singular the thematic vowel and ending have fused, so learn the
+singular endings as units: *-ω, -εις, -ει*. Plural: *-ομεν, -ετε, -ουσι(ν)*.
+In lesson files =fgb-mode= colours these endings for you.
+
+*Movable ν.* -ουσι adds ν before a word starting with a vowel and at the end of
+a sentence: λύουσιν ἀεί. Before a consonant it is usually left off.
+
+*Accent.* Finite verbs are recessive (Lesson 2): λύομεν, λύουσι, κελεύομεν.
+
+*Meaning of the present.* The present can be simple or ongoing: λύει = "he
+looses" or "he is loosing". Context decides.
+
+** 3. Negation
+
+οὐ (οὐκ before a smooth breathing, οὐχ before a rough one) normally comes
+directly before the verb or word it negates: οὐ μένει "he does not stay";
+οὐκ ἐθέλουσιν "they are not willing".
+
+** 4. Word order
+
+Because endings show the job of each word, Greek word order is free. It is
+used for emphasis: the first position in a clause is emphatic. Κῦρος μένει
+and μένει Κῦρος both mean "Cyrus stays"; the second emphasises "stays".
+
+* Vocabulary
+
+Learn the present form and meaning. Principal parts are added in later lessons.
+
+| Word | Meaning | Notes |
+|------+---------+-------|
+| λύω, λύσω, ἔλυσα, λέλυκα, λέλυμαι, ἐλύθην | loose, release; destroy | the model verb |
+| ἄγω | lead, bring; march | cf. /pedagogue/ |
+| ἔχω | have, hold | DCC #28 |
+| λέγω | say, speak, tell | DCC #15 |
+| πέμπω | send | |
+| γράφω | write | DCC #115; cf. /graphic/ |
+| φεύγω | flee, run away; be in exile | |
+| μένω | remain, stay; wait for | |
+| κελεύω | order, command (+ acc. and infinitive) | very common in /Anabasis/ |
+| ἐθέλω | be willing, wish (+ infinitive) | |
+| διώκω | pursue, chase | |
+
+* Reading: who does what
+
+1. Κῦρος μένει.
+2. Κῦρος οὐ φεύγει ἀλλὰ μένει.
+3. Ξενοφῶν γράφει καὶ λέγει.
+4. Κλέαρχος κελεύει μένειν.
+5. Κῦρος μὲν διώκει, Ἀρταξέρξης δὲ φεύγει.
+6. Ἕλληνες οὐκ ἐθέλουσι φεύγειν.
+7. ἐθέλετε μένειν; ἐθέλομεν.
+8. Δαρεῖος μὲν λέγει, Κῦρος δὲ γράφει.
+9. ἄγεις καὶ πέμπεις, ἀλλ’ οὐ λέγεις.
+10. ἔχεις; οὐκ ἔχω.
+
+Notes: (4) the people ordered are not named; supply "them". (7) the Greek
+question mark is ;. (9) ἀλλ’ = ἀλλά with its final α elided before a vowel.
+
+* Exercises
+
+** A. Conjugate in full, with the infinitive
+1. πέμπω  2. ἐθέλω
+
+** B. Parse (person, number) and translate
+1. φεύγουσι  2. διώκεις  3. γράφομεν  4. ἄγει  5. κελεύετε  6. λέγειν
+
+** C. Translate into English
+The Reading sentences 1–10.
+
+** D. Translate into Greek
+1. We are staying.
+2. They are not fleeing, but pursuing.
+3. Cyrus orders (them) to write.
+4. Are you (pl.) willing to send?
+5. Xenophon writes, but Clearchus speaks.
+
+** Answers
+:PROPERTIES:
+:VISIBILITY: folded
+:END:
+*A.* 1. πέμπω, πέμπεις, πέμπει, πέμπομεν, πέμπετε, πέμπουσι(ν); πέμπειν.
+2. ἐθέλω, ἐθέλεις, ἐθέλει, ἐθέλομεν, ἐθέλετε, ἐθέλουσι(ν); ἐθέλειν.
+
+*B.* 1. 3rd pl., they flee 2. 2nd sg., you pursue 3. 1st pl., we write
+4. 3rd sg., he/she leads 5. 2nd pl., you order 6. present infinitive, to say
+
+*C.* 1. Cyrus stays. 2. Cyrus does not flee but stays. 3. Xenophon writes and
+speaks. 4. Clearchus orders (them) to stay. 5. Cyrus pursues, but Artaxerxes
+flees. 6. (The) Greeks are not willing to flee. 7. Are you (pl.) willing to
+stay? We are. 8. Darius speaks, but Cyrus writes. 9. You lead and send, but
+you do not speak. 10. Do you have (it)? I do not.
+
+*D.* 1. μένομεν. 2. οὐ φεύγουσιν ἀλλὰ διώκουσιν. 3. Κῦρος κελεύει γράφειν.
+4. ἐθέλετε πέμπειν; 5. Ξενοφῶν μὲν γράφει, Κλέαρχος δὲ λέγει. (Plain δέ
+without μέν is also correct.)
+
+* Going further
+- White, /First Greek Book/, [[file:../../fgb-data/lessons/fgb-05.org][Lesson 5: Verbs, Introductory]].
+- Smyth §§355–368 (the verb: voice, mood, tense, person, number), §383 (synopsis of λύω).

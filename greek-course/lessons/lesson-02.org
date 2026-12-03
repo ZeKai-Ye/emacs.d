@@ -1,0 +1,152 @@
+#+TITLE: Lesson 2 — Syllables and Accent; First Words
+#+COURSE_LESSON: 2
+#+STARTUP: showall
+
+[[file:lesson-01.org][← Previous lesson]] · [[file:../syllabus.org][Syllabus]] · [[file:lesson-03.org][Next lesson →]]
+
+* Goals
+- Divide a word into syllables and tell long syllables from short.
+- Name the three accents and the rules that limit where they can stand.
+- Read the first sentence of the /Anabasis/ aloud with correct stress.
+
+* Grammar
+
+** 1. Syllables
+
+A Greek word has as many syllables as it has vowels or diphthongs:
+ἄν-θρω-πος (3), Κῦ-ρος (2), Δα-ρεῖ-ος (3).
+
+The last three syllables have names, because the accent rules refer to them:
+
+| ἄν    | θρω     | πος    |
+| /antepenult/ | /penult/ | /ultima/ |
+
+** 2. Long and short vowels
+
+- *Always long:* η, ω, all diphthongs, and vowels with iota subscript.
+- *Always short:* ε, ο.
+- *Either:* α, ι, υ. A dictionary marks the long ones (ᾱ ῑ ῡ).
+- *Special rule for accent:* final -αι and -οι count as /short/ for accent
+  purposes: ἄνθρωποι, not ✗ἀνθρῶποι. (Exceptions come later.)
+
+** 3. The three accents
+
+In Attic the accent was a *pitch* accent: the voice rose on the accented
+syllable (acute), rose and fell within it (circumflex), or stayed low (grave).
+Most modern readers simply stress the marked syllable. That is fine, as long
+as you put the stress in the right place.
+
+| Accent     | Mark | May stand on                   | Vowel           |
+|------------+------+--------------------------------+-----------------|
+| acute      | ά    | ultima, penult or antepenult   | long or short   |
+| circumflex | ᾶ    | ultima or penult only          | /long only/       |
+| grave      | ὰ    | ultima only                    | long or short   |
+
+** 4. The rules of position
+
+These rules hold for every word, whatever its type:
+
+1. *Acute on the antepenult* is possible only if the ultima is short:
+   ἄνθρωπος (ultima -ος is short), but gen. ἀνθρώπου (-ου is long, so the
+   accent moves to the penult).
+2. *Circumflex on the penult* only if the ultima is short.
+3. *If the penult is long and accented and the ultima is short,* the penult
+   /must/ take the circumflex: δῶρον, Κῦρος, Δαρεῖος.
+4. *Grave.* An acute on the ultima becomes grave when another word follows
+   without punctuation: τὸν Κῦρον, but … Κῦρον.
+
+** 5. Where does the accent go? Recessive and persistent
+
+The rules above say where an accent /may/ go. Two principles say where it
+/does/ go:
+- *Verbs are recessive.* The accent goes as far from the end as rules 1–3
+  allow: λύομεν, λύουσι, ἐλύομεν.
+- *Nouns and adjectives are persistent.* The accent tries to stay on the
+  syllable it has in the dictionary form, and moves only when the rules force
+  it: ἄνθρωπος → ἀνθρώπου. So learn every noun with its accent.
+
+** 6. Words without their own accent
+
+- *Proclitics* lean forward onto the next word and have no accent: ὁ, ἡ, οἱ, αἱ,
+  ἐν, εἰς, ἐκ, οὐ, εἰ, ὡς.
+- *Enclitics* lean back onto the previous word, which may gain an extra accent:
+  τε, γε, τις. Details later (Smyth §§181–187).
+
+** 7. Postpositives
+
+Some words can never come first in their clause; they usually stand second:
+δέ, γάρ, μέν, οὖν, τε. In English you translate them first: Κῦρος δέ "/but/
+Cyrus".
+
+* Vocabulary
+
+| Word | Meaning | Notes |
+|------+---------+-------|
+| δέ | and, but (postpositive) | DCC #4 |
+| μέν … δέ | on the one hand … on the other; "A …, but B" | DCC #10; contrast |
+| οὐ, οὐκ, οὐχ | not | οὐκ before a smooth breathing, οὐχ before a rough breathing; DCC #14 |
+| ἀλλά | but (strong contrast) | DCC #26 |
+| γάρ | for, since (postpositive) | DCC #13 |
+| τε | and (enclitic); τε … καί both … and | DCC #17 |
+| δύο | two | DCC #105 |
+| πρεσβύτερος, -ᾱ, -ον | older, elder | cf. /presbyter/ |
+| νεώτερος, -ᾱ, -ον | younger | cf. /neo-/ |
+| παῖς, παιδός, ὁ/ἡ | child, boy, son | third declension (Lesson 11); παῖδες = nom. pl. |
+
+* Reading: the first sentence of the /Anabasis/
+
+This is the unaltered opening of the book (Marchant's Oxford text, 1904). The
+sentence continues after the raised dot; we will read the rest in Lesson 8.
+
+#+begin_quote
+Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο, πρεσβύτερος μὲν Ἀρταξέρξης,
+νεώτερος δὲ Κῦρος· …
+#+end_quote
+
+Word by word:
+- Δαρείου καὶ Παρυσάτιδος: "of Darius and of Parysatis" (genitive case = "of",
+  Lesson 4).
+- γίγνονται: "are born" (literally "become"; a present tense used for vivid
+  narration of the past).
+- παῖδες δύο: "two sons" (παῖς "child, boy", 3rd declension).
+- πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος: "Artaxerxes the elder, Cyrus
+  the younger". The μέν … δέ pair sets the two brothers against each other.
+  That contrast is the whole plot of the book.
+
+Translation: /To Darius and Parysatis were born two sons, the elder Artaxerxes,
+the younger Cyrus./
+
+Read the sentence aloud three times, stressing the accented syllables.
+
+* Exercises
+
+** A. Count the syllables and name the accented one (ultima, penult, antepenult)
+1. ἄνθρωπος  2. Δαρεῖος  3. Ἀρταξέρξης  4. πρεσβύτερος  5. γίγνονται  6. Κῦρος
+
+** B. Explain each accent with the rules of §4
+1. Why δῶρον and not ✗δώρον?
+2. Why ἀνθρώπου and not ✗ἄνθρωπου?
+3. Why is it τὸν Κῦρον in the middle of a sentence, but τόν when the word stands alone?
+
+** C. Which accent could stand on the marked syllable? (acute / circumflex / either / neither)
+1. penult long, ultima short  2. antepenult, ultima long  3. penult short  4. ultima long
+
+** Answers
+:PROPERTIES:
+:VISIBILITY: folded
+:END:
+*A.* 1. 3, antepenult  2. 3, penult  3. 4 (Ἀρ-τα-ξέρ-ξης), penult  4. 4
+(πρεσ-βύ-τε-ρος), antepenult  5. 3, antepenult  6. 2, penult
+
+*B.* 1. The penult (ω) is long and accented and the ultima is short, so rule 3
+requires the circumflex. 2. The ultima -ου is long, so the accent cannot stay
+on the antepenult (rule 1); it moves to the penult as an acute. 3. An acute on
+the ultima becomes grave before another word in the same phrase (rule 4).
+
+*C.* 1. circumflex (rule 3) 2. neither (rule 1) 3. acute only (a circumflex
+needs a long vowel) 4. either acute or circumflex (both may stand on a long
+ultima)
+
+* Going further
+- White, /First Greek Book/, [[file:../../fgb-data/lessons/fgb-02.org][Lesson 2: Breathings, Syllables, Elision, Accent, Punctuation]].
+- Smyth §§149–170 (accent: general principles), §§179–187 (proclitics and enclitics).

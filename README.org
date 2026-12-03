@@ -1,0 +1,151 @@
+#+title: emacs.d（v2）
+#+author: Zekai Ye
+
+一套配置，两台机器共用：
+- *Windows 上的 WSL（Ubuntu 24.04）*：读文档、写 Org/Markdown 笔记、写 C++、学习
+- *Linux Mint 22*：系统 / OS 学习，以后的工程开发
+
+需要 Emacs 29.1 或更新版本（Ubuntu 24.04 和 Mint 22 的官方源都是 29.3）。
+
+* 目录结构
+#+begin_example
+early-init.el        启动优化（GC、frame、包激活）
+init.el              按顺序加载模块；想关掉某个模块就注释掉那一行
+lisp/
+  zk-platform.el     判断 WSL / Linux / Windows，读取 local.el
+  core-packages.el   package.el + use-package，镜像
+  core-defaults.el   编码、备份、历史、通用行为
+  core-ui.el         VS Code 主题、字体、状态栏、图标、文件树、专注模式
+  core-completion.el vertico / consult / corfu / embark
+  core-editing.el    选区扩展、跳转、撤销树、多光标
+  core-project.el    project.el、magit、vterm、dired
+  core-input.el      中文输入（emacs-rime）
+  lang-org.el        Org、denote 笔记、日记、日程、收集
+  lang-markdown.el   Markdown 写作与预览
+  lang-c.el          C/C++：clangd、F5 编译运行、gdb
+  tool-reading.el    PDF / epub / devdocs / eww
+  tool-systems.el    man、rmsbolt 汇编查看、TRAMP
+  tool-greek.el      古希腊语阅读（fgb）
+  tool-papers.el     论文（预留，默认关闭）
+  tool-mail.el       邮件（预留，默认关闭）
+site-lisp/fgb.el     自己写的包
+rime/                rime 输入法设置（两台机器共用）
+local.example.el     机器本地设置模板 → 复制成 local.el（不进 git）
+#+end_example
+
+* 一、在 Windows 上准备 WSL
+** 1. 安装 Ubuntu 24.04
+在 PowerShell（管理员）里：
+#+begin_src powershell
+wsl --install -d Ubuntu-24.04
+#+end_src
+装完重启，按提示设置 Linux 用户名和密码。
+
+** 2. 安装 Emacs 和依赖
+在 Ubuntu 终端里：
+#+begin_src bash
+sudo apt update
+sudo apt install -y emacs-gtk git ripgrep fd-find curl unzip \
+  build-essential cmake libtool-bin pkg-config \
+  clangd clang-format gdb bear pandoc \
+  librime-dev librime-data-luna-pinyin \
+  libpoppler-glib-dev libpoppler-private-dev zlib1g-dev libpng-dev \
+  fonts-jetbrains-mono fonts-noto-cjk fonts-noto-color-emoji \
+  wslu
+#+end_src
+- =wslu= 让 Emacs 里的链接用 Windows 的浏览器打开（Mint 上不用装）。
+- 依赖分别对应：vterm（cmake、libtool-bin）、rime（librime）、pdf-tools（poppler）。
+
+** 3.（推荐）更纱黑体：中英文严格 2:1 对齐，表格不会错位
+#+begin_src bash
+mkdir -p ~/.local/share/fonts && cd /tmp
+# 到 https://github.com/be5invis/Sarasa-Gothic/releases 下载 SarasaMonoSC 的 ttf 压缩包，解压到 ~/.local/share/fonts/
+fc-cache -f
+#+end_src
+不装也行，会自动退回 Noto Sans CJK。
+
+** 4. 把代码搬进 WSL
+WSL 访问 Windows 盘（=/mnt/e=）很慢，git 和 clangd 尤其明显，所以代码放进 WSL：
+#+begin_src bash
+mkdir -p ~/code
+cp -r /mnt/e/code/* ~/code/
+#+end_src
+文档、PDF 可以留在 E: 盘，在 Emacs 里用 =/mnt/e/...= 打开阅读，没问题。
+在 Windows 资源管理器里访问 WSL 的文件：地址栏输入 =\\wsl.localhost\Ubuntu-24.04\home\你的用户名=。
+
+* 二、部署这套配置（v2 分支）
+旧配置在 master 分支，Windows 原生 Emacs 继续用它，互不影响。
+#+begin_src bash
+git clone https://github.com/ZeKai-Ye/emacs.d.git ~/.emacs.d
+cd ~/.emacs.d
+git switch --orphan v2                 # 新建一个空的 v2 分支
+# 把下载的 emacs.d-v2.zip 解压进来（假设下载到了 Windows 的"下载"文件夹）
+unzip -o /mnt/c/Users/yzk_1/Downloads/emacs.d-v2.zip -d /tmp/v2 && cp -r /tmp/v2/emacs.d/. ~/.emacs.d/
+git checkout master -- greek-course    # 自编古希腊语课程沿用
+git add -A
+git commit -m "v2: 从零重写，WSL 与 Mint 共用"
+git push -u origin v2
+#+end_src
+
+迁移不进 git 的数据：
+#+begin_src bash
+cp -r /mnt/c/Users/yzk_1/AppData/Roaming/.emacs.d/fgb-data ~/.emacs.d/
+cp /mnt/c/Users/yzk_1/AppData/Roaming/.emacs.d/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+cp ~/.emacs.d/local.example.el ~/.emacs.d/local.el   # 按需修改
+#+end_src
+
+* 三、第一次启动
+#+begin_src bash
+emacs &
+#+end_src
+- 第一次会自动下载约 60 个包，需要几分钟。国内网络很慢的话，先在 =local.el= 里设 =(setq zk/elpa-mirror 'tuna)=。
+- 之后在开始菜单里会出现 *Emacs (Ubuntu-24.04)*，直接点它启动即可。
+- 装完后做一次：
+  - =M-x nerd-icons-install-fonts=：图标字体（装完重启）
+  - =M-x zk/treesit-install-grammars=：C/C++ 等语言的 tree-sitter 语法（可选，高亮更准）
+  - =M-x devdocs-install=：选 =c=、=cpp=、=bash= 等离线文档
+- 第一次打开 PDF、第一次开终端（=C-c t=）、第一次按 =C-\= 切中文时，会各自编译一个小模块，等几十秒即可。
+
+启动慢或卡顿时：=EMACS_PROFILE_STARTUP=1 emacs=，30 秒后会生成 =~/.emacs.d/startup-profile.txt=。
+
+* 四、Linux Mint
+#+begin_src bash
+sudo apt install -y emacs-gtk git ripgrep fd-find build-essential cmake libtool-bin pkg-config \
+  clangd clang-format gdb bear pandoc librime-dev librime-data-luna-pinyin \
+  libpoppler-glib-dev libpoppler-private-dev zlib1g-dev libpng-dev \
+  fonts-jetbrains-mono fonts-noto-cjk fonts-noto-color-emoji
+git clone -b v2 https://github.com/ZeKai-Ye/emacs.d.git ~/.emacs.d
+cp ~/.emacs.d/local.example.el ~/.emacs.d/local.el
+#+end_src
+两台机器改了配置，=git pull= / =git push= 同步即可。笔记目录 =~/notes= 和 =~/org= 建议各自建 git 仓库同步。
+
+* 五、中文输入（emacs-rime）
+- =C-\= 切换中/英文。代码里自动英文，只有注释和字符串里出中文。
+- 默认方案是朙月拼音·简化字。想换成词库更好的 *雾凇拼音*：
+  #+begin_src bash
+  git clone --depth 1 https://github.com/iDvel/rime-ice.git /tmp/rime-ice
+  cp -r /tmp/rime-ice/* ~/.emacs.d/rime/
+  #+end_src
+  然后把 =rime/default.custom.yaml= 里的 =luna_pinyin_simp= 改成 =rime_ice=，=M-x rime-deploy=。
+
+* 六、常用快捷键
+| 功能                | 按键                                    |
+|---------------------+-----------------------------------------|
+| 切换缓冲区/最近文件 | =C-x b=                                 |
+| 当前文件搜索        | =C-s=                                   |
+| 项目内搜索 / 找文件 | =M-s r= / =C-x p f=                     |
+| 跳到函数/标题       | =M-g i=                                 |
+| 文件树              | =F8=                                    |
+| 专注写作            | =C-c z=                                 |
+| 终端                | =C-c t=（项目里 =C-x p t=）             |
+| git                 | =C-x g=                                 |
+| 快速记录 / 日程     | =C-c c= / =C-c a=                       |
+| 笔记                | =C-c n n= 新建，=C-c n f= 打开，=C-c n s= 搜索，=C-c n j= 日记 |
+| C/C++ 编译运行      | =F5=，=F6= 重新编译                     |
+| 跳转定义 / 引用     | =M-.= / =M-?=，=M-,= 跳回               |
+| 代码操作            | =C-c r= 前缀（r 重命名、a 修复、f 格式化、g 调试、c 生成编译数据库） |
+| man 手册 / 看汇编   | =C-c s m= / =C-c s a=                   |
+| 查 API 文档         | =C-c D=                                 |
+| 对候选执行操作      | =C-.=                                   |
+| 中英文切换          | =C-\=                                   |
+按下任意前缀键（如 =C-c n=）后稍等，会弹出可用按键的提示。

@@ -1,0 +1,7 @@
+# Rime 设置补丁（emacs-rime 使用 ~/.emacs.d/rime/ 作为用户目录）
+# 默认使用朙月拼音·简化字。改成雾凇拼音等方案的方法见 README。
+patch:
+  schema_list:
+    - schema: luna_pinyin_simp
+  menu/page_size: 7
+  ascii_composer/switch_key/Shift_L: commit_code

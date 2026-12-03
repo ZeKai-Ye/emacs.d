@@ -1,0 +1,210 @@
+#+TITLE: Lesson 5 — The First Declension; Prepositions
+#+COURSE_LESSON: 5
+#+STARTUP: showall
+
+[[file:lesson-04.org][← Previous lesson]] · [[file:../syllabus.org][Syllabus]]
+
+* Goals
+- Decline the three types of first-declension feminine nouns and the masculines in -ης / -ᾱς.
+- Know the feminine article.
+- Use the commonest prepositions with the right case.
+- Read the first two phrases of /Anabasis/ 1.1.2 in their original form.
+
+* Grammar
+
+** 1. The first declension (the "a-declension")
+
+Most first-declension nouns are feminine. The singular has three patterns,
+depending on the final vowel. The plural is the same for all of them.
+
+| Case | ἡ ἀρχή "rule" | ἡ χώρα "land" | ἡ θάλαττα "sea" |
+|------+---------------+---------------+-----------------|
+| *Singular* |         |               |                 |
+| N.   | ἀρχή          | χώρᾱ          | θάλαττᾰ         |
+| G.   | ἀρχῆς         | χώρᾱς         | θαλάττης        |
+| D.   | ἀρχῇ          | χώρᾳ          | θαλάττῃ         |
+| A.   | ἀρχήν         | χώρᾱν         | θάλατταν        |
+| V.   | ἀρχή          | χώρᾱ          | θάλαττα         |
+| *Plural*   |         |               |                 |
+| N.   | ἀρχαί         | χῶραι         | θάλατται        |
+| G.   | ἀρχῶν         | χωρῶν         | θαλαττῶν        |
+| D.   | ἀρχαῖς        | χώραις        | θαλάτταις       |
+| A.   | ἀρχάς         | χώρᾱς         | θαλάττᾱς        |
+| V.   | ἀρχαί         | χῶραι         | θάλατται        |
+
+How to tell which pattern a noun follows:
+- *-η throughout the singular:* ἀρχή, γνώμη.
+- *-ᾱ throughout the singular,* when the ending follows ε, ι or ρ ("alpha
+  pure"): χώρα, ἡμέρα, στρατιά, ἀγορά.
+- *Short -ᾰ in the nominative/accusative, but -η- in the genitive/dative,*
+  usually after σ, λλ, ττ (σσ), ξ, ψ, ζ: θάλαττα, θαλάττης. (After ε, ι, ρ a
+  short α keeps α throughout: γέφυρα, γεφύρᾱς.)
+
+Two accent facts:
+- The genitive plural of the first declension is *always* -ῶν: χωρῶν,
+  θαλαττῶν, even though the other forms are accented elsewhere.
+- In the plural, -αι counts as short (Lesson 2), so χῶραι takes a circumflex.
+
+** 2. Masculines of the first declension
+
+These nouns look like feminines but end in -ης or -ᾱς in the nominative, and
+take *-ου* in the genitive, borrowed from the second declension.
+
+| Case | ὁ στρατιώτης "soldier" | ὁ νεανίᾱς "young man" |
+|------+------------------------+-----------------------|
+| *Singular* |                  |                       |
+| N.   | στρατιώτης             | νεανίᾱς               |
+| G.   | στρατιώτου             | νεανίου               |
+| D.   | στρατιώτῃ              | νεανίᾳ                |
+| A.   | στρατιώτην             | νεανίᾱν               |
+| V.   | στρατιῶτα              | νεανίᾱ                |
+| *Plural*   |                  |                       |
+| N.   | στρατιῶται             | νεανίαι               |
+| G.   | στρατιωτῶν             | νεανιῶν               |
+| D.   | στρατιώταις            | νεανίαις              |
+| A.   | στρατιώτᾱς             | νεανίᾱς               |
+| V.   | στρατιῶται             | νεανίαι               |
+
+Names in -ης often belong here: Ἀρταξέρξης, gen. Ἀρταξέρξου.
+
+** 3. The feminine article
+
+|    | Sg.  | Pl.  |
+|----+------+------|
+| N. | ἡ    | αἱ   |
+| G. | τῆς  | τῶν  |
+| D. | τῇ   | ταῖς |
+| A. | τήν  | τάς  |
+
+Now you know the whole article:
+
+|    | m. sg. | f. sg. | n. sg. | m. pl. | f. pl. | n. pl. |
+|----+--------+--------+--------+--------+--------+--------|
+| N. | ὁ      | ἡ      | τό     | οἱ     | αἱ     | τά     |
+| G. | τοῦ    | τῆς    | τοῦ    | τῶν    | τῶν    | τῶν    |
+| D. | τῷ     | τῇ     | τῷ     | τοῖς   | ταῖς   | τοῖς   |
+| A. | τόν    | τήν    | τό     | τούς   | τάς    | τά     |
+
+** 4. Prepositions
+
+A preposition "governs" a fixed case. The case itself carries meaning: the
+genitive often means motion /from/, the dative position /at/ a place, and the
+accusative motion /to/ a place.
+
+| Preposition | Case | Meaning           | Example                     |
+|-------------+------+-------------------+-----------------------------|
+| ἐκ, ἐξ      | gen. | out of, from      | ἐκ τῆς χώρας "out of the land" |
+| ἀπό         | gen. | away from, from   | ἀπὸ τῆς ἀρχῆς "from his province" |
+| ἐν          | dat. | in, on, among     | ἐν τῇ ἀγορᾷ "in the marketplace" |
+| εἰς         | acc. | into, to          | εἰς τὴν χώραν "into the country" |
+| πρός        | acc. | towards, to (a person or place) | πρὸς τὸν Κῦρον "to Cyrus" |
+
+ἐξ is used before a vowel: ἐξ ἀγορᾶς. ἐν, εἰς and ἐκ are proclitics and have
+no accent.
+
+Prepositions are also prefixed to verbs: ἀνα- "up" + βαίνω "go" gives
+*ἀναβαίνω* "go up, march inland (from the coast)". The noun from this verb is
+*ἀνάβασις*, "the march up country", which is the title of Xenophon's book.
+=fgb-mode= underlines such prefixes.
+
+** 5. ἄρχω with the genitive
+
+Some verbs take their object in the genitive. The most important is ἄρχω
+"rule": ἄρχει τῆς χώρας "he rules (over) the land".
+
+* Vocabulary
+
+| Word | Meaning | Notes |
+|------+---------+-------|
+| ἀρχή, -ῆς, ἡ | beginning; rule, command; province, realm | DCC #87; cf. /archaeology/, /monarchy/ |
+| γνώμη, -ης, ἡ | judgment, opinion, intention | |
+| χώρα, -ᾱς, ἡ | land, country, territory | |
+| ἡμέρα, -ᾱς, ἡ | day | DCC #89 |
+| στρατιά, -ᾶς, ἡ | army, expedition | |
+| ἀγορά, -ᾶς, ἡ | marketplace; market (supplies for an army) | |
+| θάλαττα, -ης, ἡ | sea | Ionic/later θάλασσα |
+| στρατιώτης, -ου, ὁ | soldier | |
+| νεανίᾱς, -ου, ὁ | young man | |
+| ὁπλίτης, -ου, ὁ | hoplite, heavy-armed soldier | from ὅπλον |
+| ἄρχω | rule (+ gen.); begin | |
+| ἀναβαίνω | go up; march inland | ἀνα- "up" |
+| ἐκ, ἐξ | (+ gen.) out of, from | DCC #29 |
+| ἀπό | (+ gen.) away from, from | DCC #40 |
+| ἐν | (+ dat.) in, on, among | DCC #9 |
+| εἰς | (+ acc.) into, to | DCC #18 |
+| πρός | (+ acc.) towards, to | DCC #22 (it also takes the gen. and dat.: later) |
+
+* Reading: Cyrus is summoned from his province
+
+Sentences 5–7 are taken almost word for word from /Anabasis/ 1.1.2.
+
+1. ὁ Κῦρος τῆς χώρας ἄρχει.
+2. ἐν τῇ ἀρχῇ τοῦ Κύρου στρατιῶται καὶ ὁπλῖται μένουσιν.
+3. ὁ δὲ Δαρεῖος ἄγγελον πρὸς τὸν Κῦρον πέμπει.
+4. ὁ ἄγγελος τὴν γνώμην τοῦ Δαρείου λέγει.
+5. Κῦρον δὲ μεταπέμπεται ἀπὸ τῆς ἀρχῆς.
+6. ἀναβαίνει οὖν ὁ Κῦρος ἐκ τῆς χώρας.
+7. καὶ τῶν Ἑλλήνων ὁπλίτας ἔχει.
+8. οἱ στρατιῶται τοὺς ἵππους εἰς τὴν ἀγορὰν ἄγουσιν.
+9. οἱ νεανίαι ἐν τῇ ἀγορᾷ λέγουσι καὶ γράφουσιν.
+10. ὁ στρατηγὸς τὴν στρατιὰν πρὸς τὴν θάλατταν ἄγει.
+
+Notes: (5) μεταπέμπεται "(he, i.e. Darius) summons". This is a /middle/ verb
+form, "sends for (to himself)"; you will learn the middle in Lesson 10. Κῦρον
+comes first for emphasis. (6) οὖν "so, then" is postpositive; the verb comes first for emphasis, as in Xenophon. (7) Ἑλλήνων is
+the genitive plural of Ἕλλην (third declension, Lesson 12): "of the Greeks".
+
+* Exercises
+
+** A. Decline with the article
+1. ἡ γνώμη  2. ἡ ἡμέρα  3. ὁ ὁπλίτης
+
+** B. Give case and number; then give the dictionary form
+1. ταῖς στρατιαῖς  2. τῆς θαλάττης  3. τοὺς νεανίας  4. τῷ στρατιώτῃ  5. τὰς ἡμέρας  6. ὦ στρατιῶτα
+
+** C. Choose the right preposition and put the noun in the right case
+1. "out of the sea" (θάλαττα)  2. "in the plain" (πεδίον)  3. "to the general" (στρατηγός)
+4. "into the marketplace" (ἀγορά)  5. "away from the river" (ποταμός)
+
+** D. Translate into English
+The Reading sentences 1–10.
+
+** E. Translate into Greek
+1. The soldiers are leading the horses out of the river.
+2. Cyrus rules the country, but Artaxerxes is not willing to stay.
+3. The messengers say the general's opinion to the young men.
+4. The hoplites remain in the plain.
+5. Cyrus marches inland from the sea.
+
+** Answers
+:PROPERTIES:
+:VISIBILITY: folded
+:END:
+*A.* 1. ἡ γνώμη, τῆς γνώμης, τῇ γνώμῃ, τὴν γνώμην, (ὦ) γνώμη; αἱ γνῶμαι,
+τῶν γνωμῶν, ταῖς γνώμαις, τὰς γνώμας, (ὦ) γνῶμαι.
+2. ἡ ἡμέρα, τῆς ἡμέρας, τῇ ἡμέρᾳ, τὴν ἡμέραν, (ὦ) ἡμέρα; αἱ ἡμέραι, τῶν
+ἡμερῶν, ταῖς ἡμέραις, τὰς ἡμέρας, (ὦ) ἡμέραι.
+3. ὁ ὁπλίτης, τοῦ ὁπλίτου, τῷ ὁπλίτῃ, τὸν ὁπλίτην, (ὦ) ὁπλῖτα; οἱ ὁπλῖται,
+τῶν ὁπλιτῶν, τοῖς ὁπλίταις, τοὺς ὁπλίτας, (ὦ) ὁπλῖται.
+
+*B.* 1. dat. pl., στρατιά 2. gen. sg., θάλαττα 3. acc. pl., νεανίας
+4. dat. sg., στρατιώτης 5. acc. pl. (or gen. sg.), ἡμέρα 6. voc. sg., στρατιώτης
+
+*C.* 1. ἐκ τῆς θαλάττης 2. ἐν τῷ πεδίῳ 3. πρὸς τὸν στρατηγόν
+4. εἰς τὴν ἀγοράν 5. ἀπὸ τοῦ ποταμοῦ
+
+*D.* 1. Cyrus rules the country. 2. In Cyrus' province soldiers and hoplites
+are stationed (remain). 3. Darius sends a messenger to Cyrus. 4. The messenger
+reports Darius' intention. 5. And he summons Cyrus from his province. 6. So
+Cyrus goes up out of the country. 7. And he has hoplites of the Greeks (Greek
+hoplites). 8. The soldiers lead the horses into the marketplace. 9. The young
+men talk and write in the marketplace. 10. The general leads the army towards
+the sea.
+
+*E.* 1. οἱ στρατιῶται τοὺς ἵππους ἐκ τοῦ ποταμοῦ ἄγουσιν. 2. ὁ Κῦρος μὲν
+τῆς χώρας ἄρχει, ὁ δὲ Ἀρταξέρξης οὐκ ἐθέλει μένειν. 3. οἱ ἄγγελοι τὴν γνώμην
+τοῦ στρατηγοῦ τοῖς νεανίαις λέγουσιν. 4. οἱ ὁπλῖται ἐν τῷ πεδίῳ μένουσιν. 5. ὁ Κῦρος ἀπὸ τῆς θαλάττης ἀναβαίνει.
+
+* Going further
+- White, /First Greek Book/: [[file:../../fgb-data/lessons/fgb-04.org][Lesson 4]] (feminines in η), [[file:../../fgb-data/lessons/fgb-06.org][Lesson 6]] (feminines in α), [[file:../../fgb-data/lessons/fgb-11.org][Lesson 11]] (masculines), [[file:../../fgb-data/lessons/fgb-24.org][Lesson 24]] (prepositions).
+- Smyth §§211–228 (first declension), §332 (the article), §§1636 ff. (prepositions).

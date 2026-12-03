@@ -1,0 +1,158 @@
+#+TITLE: Lesson 4 — Nouns and Cases; the Second Declension; the Article
+#+COURSE_LESSON: 4
+#+STARTUP: showall
+
+[[file:lesson-03.org][← Previous lesson]] · [[file:../syllabus.org][Syllabus]] · [[file:lesson-05.org][Next lesson →]]
+
+* Goals
+- Know the five cases and their basic uses.
+- Decline second-declension masculine and neuter nouns, with the article.
+- Read sentences with subjects, objects, indirect objects and possessors.
+
+* Grammar
+
+** 1. Gender, number, case
+
+Every noun has a fixed *gender* (masculine, feminine or neuter). The
+dictionary shows it with the article: ὁ (m.), ἡ (f.), τό (n.).
+Nouns change their ending for *number* (singular / plural) and *case*, that
+is, for their job in the sentence.
+
+| Case       | Main job                         | English equivalent | Example              |
+|------------+----------------------------------+--------------------+----------------------|
+| nominative | subject; predicate               | (subject)          | ὁ ἵππος φεύγει       |
+| genitive   | possession; "from"; source       | of, from           | ὁ ἵππος τοῦ Κύρου    |
+| dative     | indirect object; means; place    | to, for, with, by  | τῷ Κύρῳ πέμπει       |
+| accusative | direct object; goal of motion    | (object)           | τὸν ἵππον λύει       |
+| vocative   | direct address                   | O …!               | ὦ φίλε               |
+
+Now you can read the first word of the /Anabasis/: Δαρείου is the genitive of
+Δαρεῖος, "of Darius".
+
+** 2. The second declension (the "o-declension")
+
+Most nouns in -ος are masculine; nouns in -ον are neuter.
+
+| Case | ὁ λόγος "word" | ὁ ἄνθρωπος "person" | ὁ στρατηγός "general" | τὸ δῶρον "gift" |
+|------+----------------+---------------------+-----------------------+-----------------|
+| *Singular* |          |                     |                       |                 |
+| N.   | λόγος          | ἄνθρωπος            | στρατηγός             | δῶρον           |
+| G.   | λόγου          | ἀνθρώπου            | στρατηγοῦ             | δώρου           |
+| D.   | λόγῳ           | ἀνθρώπῳ             | στρατηγῷ              | δώρῳ            |
+| A.   | λόγον          | ἄνθρωπον            | στρατηγόν             | δῶρον           |
+| V.   | λόγε           | ἄνθρωπε             | στρατηγέ              | δῶρον           |
+| *Plural*   |          |                     |                       |                 |
+| N.   | λόγοι          | ἄνθρωποι            | στρατηγοί             | δῶρα            |
+| G.   | λόγων          | ἀνθρώπων            | στρατηγῶν             | δώρων           |
+| D.   | λόγοις         | ἀνθρώποις           | στρατηγοῖς            | δώροις          |
+| A.   | λόγους         | ἀνθρώπους           | στρατηγούς            | δῶρα            |
+| V.   | λόγοι          | ἄνθρωποι            | στρατηγοί             | δῶρα            |
+
+*Endings to learn:* sg. -ος, -ου, -ῳ, -ον, -ε; pl. -οι, -ων, -οις, -ους, -οι.
+Neuter: sg. -ον, -ου, -ῳ, -ον; pl. -α, -ων, -οις, -α.
+
+Three rules that apply to the whole language:
+1. *Neuters* have the same form in the nominative, accusative and vocative,
+   and in the plural these always end in -α.
+2. The *vocative plural* is always the same as the nominative plural.
+3. *Accent.* An accent on the ultima (στρατηγός) becomes a circumflex in the
+   genitive and dative, singular and plural: στρατηγοῦ, στρατηγῷ, στρατηγῶν,
+   στρατηγοῖς. Otherwise the accent stays where the dictionary puts it, unless
+   the rules of Lesson 2 force it to move (ἄνθρωπος → ἀνθρώπου).
+
+** 3. The article ὁ, τό (masculine and neuter)
+
+|    | Masc. sg. | Neut. sg. | Masc. pl. | Neut. pl. |
+|----+-----------+-----------+-----------+-----------|
+| N. | ὁ         | τό        | οἱ        | τά        |
+| G. | τοῦ       | τοῦ       | τῶν       | τῶν       |
+| D. | τῷ        | τῷ        | τοῖς      | τοῖς      |
+| A. | τόν       | τό        | τούς      | τά        |
+
+The article has no vocative; ὦ is used instead. Its endings match the noun
+endings above, which makes it a handy memory aid. Greek often uses the article
+where English does not, including with personal names: ὁ Κῦρος "Cyrus".
+
+* Vocabulary
+
+| Word | Meaning | Notes |
+|------+---------+-------|
+| ὁ, ἡ, τό | the | DCC #1 |
+| λόγος, -ου, ὁ | word, speech, account; reason | DCC #45 |
+| ἄνθρωπος, -ου, ὁ | human being, person, man | DCC #65 |
+| στρατηγός, -οῦ, ὁ | general | cf. /strategy/ |
+| ἵππος, -ου, ὁ | horse; ἡ ἵππος cavalry | |
+| φίλος, -ου, ὁ | friend | |
+| ποταμός, -οῦ, ὁ | river | /Mesopotamia/ "land between rivers" |
+| πόλεμος, -ου, ὁ | war | |
+| θεός, -οῦ, ὁ | god | DCC #49 |
+| υἱός, -οῦ, ὁ | son | |
+| ἄγγελος, -ου, ὁ | messenger | cf. /angel/ |
+| βίος, -ου, ὁ | life, way of life | cf. /biography/ |
+| δῶρον, -ου, τό | gift | |
+| ὅπλον, -ου, τό | tool; pl. τὰ ὅπλα arms, weapons | cf. /hoplite/ |
+| πεδίον, -ου, τό | plain | |
+
+* Reading: Darius and his sons
+
+1. ὁ Δαρεῖος δύο υἱοὺς ἔχει.
+2. οἱ υἱοὶ τοῦ Δαρείου ἵππους καὶ ὅπλα ἔχουσιν.
+3. ὁ Δαρεῖος ἀγγέλους πέμπει.
+4. οἱ φίλοι τῷ Κύρῳ δῶρα πέμπουσιν.
+5. ὁ Κῦρος τοὺς ἵππους τοῖς φίλοις πέμπει.
+6. ὁ στρατηγὸς τοὺς ἀνθρώπους εἰς τὸ πεδίον ἄγει.
+7. ὦ φίλε, ἐθέλεις τὸν ἵππον λύειν;
+8. ὁ θεὸς τοῖς ἀνθρώποις δῶρα πέμπει.
+9. ὁ πόλεμος τὸν βίον τῶν ἀνθρώπων λύει.
+10. οἱ ἄγγελοι τοὺς λόγους τοῦ στρατηγοῦ λέγουσιν.
+
+Notes: (1) υἱούς has a grave accent (υἱοὺς) because another word follows.
+(6) εἰς τὸ πεδίον "into the plain": εἰς takes the accusative (Lesson 5).
+(9) λύω here means "destroy".
+
+* Exercises
+
+** A. Decline with the article
+1. ὁ ἵππος  2. τὸ ὅπλον  3. ὁ ποταμός
+
+** B. Give case and number (some have two answers)
+1. τῶν θεῶν  2. τῷ ἀγγέλῳ  3. τὰ δῶρα  4. τοὺς φίλους  5. ὦ ἄνθρωπε  6. τοῦ βίου  7. οἱ υἱοί  8. τὸ πεδίον
+
+** C. Translate into English
+The Reading sentences 1–10.
+
+** D. Translate into Greek
+1. The general sends the gifts to the friends.
+2. The sons of Darius are not willing to flee.
+3. Friends, are you releasing the horses?
+4. The messenger speaks the words of the god.
+5. We are leading the horses to the river. (use εἰς + acc. "to, into")
+
+** Answers
+:PROPERTIES:
+:VISIBILITY: folded
+:END:
+*A.* 1. ὁ ἵππος, τοῦ ἵππου, τῷ ἵππῳ, τὸν ἵππον, (ὦ) ἵππε; οἱ ἵπποι, τῶν
+ἵππων, τοῖς ἵπποις, τοὺς ἵππους, (ὦ) ἵπποι.
+2. τὸ ὅπλον, τοῦ ὅπλου, τῷ ὅπλῳ, τὸ ὅπλον, (ὦ) ὅπλον; τὰ ὅπλα, τῶν ὅπλων,
+τοῖς ὅπλοις, τὰ ὅπλα, (ὦ) ὅπλα.
+3. ὁ ποταμός, τοῦ ποταμοῦ, τῷ ποταμῷ, τὸν ποταμόν, (ὦ) ποταμέ; οἱ ποταμοί,
+τῶν ποταμῶν, τοῖς ποταμοῖς, τοὺς ποταμούς, (ὦ) ποταμοί.
+
+*B.* 1. gen. pl. 2. dat. sg. 3. nom. or acc. pl. 4. acc. pl. 5. voc. sg.
+6. gen. sg. 7. nom. (or voc.) pl. 8. nom. or acc. sg.
+
+*C.* 1. Darius has two sons. 2. The sons of Darius have horses and arms.
+3. Darius sends messengers. 4. The friends send gifts to Cyrus. 5. Cyrus sends
+the horses to his friends. 6. The general leads the men into the plain.
+7. Friend, are you willing to release the horse? 8. The god sends gifts to
+mankind. 9. War destroys the life of men. 10. The messengers report the words
+of the general.
+
+*D.* 1. ὁ στρατηγὸς τὰ δῶρα τοῖς φίλοις πέμπει. 2. οἱ υἱοὶ τοῦ Δαρείου οὐκ
+ἐθέλουσι φεύγειν. 3. ὦ φίλοι, λύετε τοὺς ἵππους; 4. ὁ ἄγγελος τοὺς λόγους
+τοῦ θεοῦ λέγει. 5. τοὺς ἵππους εἰς τὸν ποταμὸν ἄγομεν.
+
+* Going further
+- White, /First Greek Book/, [[file:../../fgb-data/lessons/fgb-08.org][Lesson 8: O-Declension Nouns]] and [[file:../../fgb-data/lessons/fgb-09.org][Lesson 9]].
+- Smyth §§229–237 (second declension), §332 (the article), Part IV, "Syntax of the Cases" (overview of case uses).

@@ -1,0 +1,127 @@
+#+TITLE: Attic Greek for Reading Xenophon — Course Syllabus
+#+STARTUP: showall
+#+OPTIONS: toc:nil
+
+* Goal
+
+Read Book 1 of Xenophon's /Anabasis/ in the original Greek with a dictionary
+and commentary.
+
+The /Anabasis/ is the classic first author: plain Attic prose, regular syntax,
+and a gripping story (Cyrus the Younger's march against his brother, and the
+retreat of the Ten Thousand). Many older textbooks, including White's /First
+Greek Book/ (1896), which is installed in =fgb-data/=, were built around its
+vocabulary for exactly this reason. This course follows the same idea. From
+Lesson 4 onward, every lesson's reading retells the story of /Anabasis/ Book 1
+in simplified Greek, in order, from Darius' sickness to the battle of Cunaxa.
+The simplifications are removed step by step. Unit V then reads the opening
+chapters in the original text (Oxford Classical Text, ed. E. C. Marchant,
+1904).
+
+* How each lesson is organised
+
+Each lesson file (=lessons/lesson-NN.org=) has the same sections:
+
+1. *Goals*: what you will be able to do at the end of the lesson.
+2. *Grammar*: explanation and paradigm tables.
+3. *Vocabulary*: words to learn by heart. Words are chosen for their
+   frequency in Greek generally (Dickinson College Commentaries Greek core
+   list) and in the /Anabasis/ in particular.
+4. *Reading*: a passage that tells part of the story, with notes.
+5. *Exercises*: parsing, Greek → English, and English → Greek. Answers are
+   in a folded heading; press =TAB= on it to open it.
+6. *Going further*: the matching lesson in White's /First Greek Book/, and
+   sections of Smyth's /Greek Grammar/.
+
+How to use the reading aids (=fgb-mode= is on in every lesson file):
+- Rest the cursor on a Greek word to see its dictionary form, meaning and
+  ending analysis in the echo area.
+- Coloured parts of a word show prefixes, augment or reduplication, tense
+  signs, and endings.
+- =C-c G d= shows every possible analysis of the word at point. =C-c G l=
+  looks the word up in Logeion.
+- =C-c G n= / =C-c G p= go to the next / previous lesson. =C-c G v= lists
+  this lesson's vocabulary.
+
+Suggested pace: two or three lessons a week, with daily vocabulary review.
+Lessons 1–5 are written. Later lessons will be added in the same format.
+
+* Outline
+
+** Unit I — Foundations
+| #  | Grammar                                                                     | Reading                                  | FGB  |
+|----+-----------------------------------------------------------------------------+------------------------------------------+------|
+|  1 | Alphabet, restored Attic pronunciation, breathings, diphthongs, punctuation | The names of the /Anabasis/                | 1    |
+|  2 | Syllables and quantity; the three accents and their rules; enclitics        | /Anab./ 1.1.1, first sentence (original) | 2    |
+|  3 | The verb: present active indicative and infinitive of ω-verbs; negation     | Short sentences about the characters     | 5    |
+|  4 | Nouns and cases; second declension; the article (masc., neut.)              | Darius and his sons                      | 8–9  |
+|  5 | First declension (all types); feminine article; prepositions with cases     | Cyrus is summoned from his province      | 3–4, 6, 11 |
+
+** Unit II — The core of the system
+| #  | Grammar                                                           | Reading                                 | FGB    |
+|----+-------------------------------------------------------------------+-----------------------------------------+--------|
+|  6 | Adjectives of the 1st/2nd declension; attributive and predicate position | Cyrus and Tissaphernes                  | 14     |
+|  7 | εἰμί; μέν … δέ and the common particles; postpositives            | The Greek mercenaries                   | 18     |
+|  8 | Imperfect active; augment (syllabic and temporal)                 | Darius falls ill                        | 7, 16  |
+|  9 | Future and first aorist active (σ); principal parts               | The death of Darius                     | 10     |
+| 10 | Middle and passive voice: present system; deponents               | Tissaphernes slanders Cyrus             | 19, 21 |
+| 11 | Third declension I: stop stems (φύλαξ, ἐλπίς, σῶμα)               | Cyrus is arrested and released          | 25–26  |
+| 12 | Third declension II: nasal, liquid and σ-stems (Ἕλλην, ῥήτωρ, τριήρης) | Cyrus plots against his brother         | 36, 42 |
+| 13 | Personal pronouns; the three uses of αὐτός                        | Cyrus wins over the barbarians          | 47     |
+| 14 | Demonstratives οὗτος, ἐκεῖνος, ὅδε                                | The garrisons in Ionia                  | 17     |
+| 15 | Contract verbs in -άω, -έω, -όω                                    | Clearchus the Spartan                   | 28–29  |
+
+** Unit III — Verbs in full
+| #  | Grammar                                                              | Reading                               | FGB    |
+|----+----------------------------------------------------------------------+---------------------------------------+--------|
+| 16 | Second aorist; irregular principal parts                              | Aristippus and Menon                  | 65     |
+| 17 | Aorist middle; aorist and future passive (-θη-)                       | The army gathers at Sardis            | 20–21, 71 |
+| 18 | Perfect and pluperfect active                                        | Tissaphernes warns the King           | 12, 67 |
+| 19 | Perfect middle/passive; consonant-stem perfects                       | The march begins                      | 22–23, 69 |
+| 20 | Participles I: forms; attributive and circumstantial use              | Through Lydia and Phrygia             | 52–53  |
+| 21 | Participles II: genitive absolute; supplementary participles          | Celaenae and the source of the Maeander | 56   |
+| 22 | Relative pronoun ὅς; ὅσος, οἷος; relative clauses                      | Epyaxa, queen of Cilicia              | 56     |
+| 23 | Third declension III: ι-, υ- and ευ-stems (πόλις, βασιλεύς)            | The review of the army                | 51, 55 |
+| 24 | Subjunctive; purpose clauses; hortatory subjunctive                   | Tarsus and the mutiny                 | 32–35  |
+| 25 | Optative; sequence of moods; fearing clauses                          | Clearchus' speech                     | 38–41  |
+
+** Unit IV — Complex sentences
+| #  | Grammar                                                     | Reading                            | FGB    |
+|----+-------------------------------------------------------------+------------------------------------+--------|
+| 26 | Uses of the infinitive; indirect discourse with the infinitive | The soldiers' suspicions        | 49–50  |
+| 27 | Indirect discourse with ὅτι/ὡς; the oblique optative        | The Euphrates                      | 60, 65, 67 |
+| 28 | Conditional sentences (all types)                           | Orontas' treason                   | 31–32, 38, 57–58 |
+| 29 | μι-verbs I: δίδωμι, τίθημι                                  | The trial of Orontas               | 74–75  |
+| 30 | μι-verbs II: ἵστημι, δείκνυμι, ἵημι, εἶμι, φημί              | The King's trench                  | 76–80  |
+| 31 | Comparison of adjectives and adverbs; numerals              | Cunaxa: the armies draw up         | 59, 62, 64, 66 |
+| 32 | Imperatives; verbal adjectives in -τέος; review of syntax   | Cunaxa: the death of Cyrus         | 43–45, 73 |
+
+** Unit V — Reading the original
+Lessons 33–40 read /Anabasis/ 1.1–1.2 unadapted, about two or three sections
+per lesson, with vocabulary and grammar notes. The course ends with Cyrus
+setting out from Sardis (1.2.5).
+
+* Sources and references
+
+Grammar explanations in this course are written from scratch. They follow
+the standard reference works below, and you can check every rule against
+them.
+
+- *H. W. Smyth, /A Greek Grammar for Colleges/ (1920)*: the standard reference
+  grammar. Free on Perseus and Wikisource. Lessons cite it as "Smyth §…".
+- *J. W. White, /First Greek Book/ (1896)*: Rydberg-Cox's digital tutorial at
+  daedalus.umkc.edu (CC BY-NC-SA). A local copy is in =fgb-data/=; each lesson
+  links to the matching White lesson.
+- *Dickinson College Commentaries, /Greek Core Vocabulary/ (C. Francese,
+  2014)*: the 500 most frequent words. Lesson vocabularies note the DCC rank
+  where relevant.
+- *W. S. Allen, /Vox Graeca/ (3rd ed., 1987)*: the reconstruction of Attic
+  pronunciation used in Lesson 1.
+- *Xenophon, /Anabasis/, ed. E. C. Marchant (Oxford Classical Texts, 1904)*:
+  the Greek text quoted in readings. The Greek text itself is in the public
+  domain. A digital version with word parsing is on Perseus.
+- *Logeion* (University of Chicago): LSJ, Middle Liddell and other
+  dictionaries in one search. =C-c G l= opens it for the word at point.
+- Models for building a course around /Anabasis/ passages: T. C. Burgess &
+  R. J. Bonner, /Elementary Greek/ (1907), and W. R. Harper's /Inductive Greek
+  Method/. Both are on archive.org.

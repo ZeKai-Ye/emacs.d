@@ -7,8 +7,10 @@
 ;;   写代码时：只在注释和字符串里出中文，代码处自动英文
 ;;   中文模式下：英文字母后面接着打还是英文；Shift 临时切英文
 ;;
-;; 依赖（Ubuntu / Mint）：sudo apt install librime-dev librime-data-luna-pinyin
+;; 依赖（Ubuntu / Mint）：sudo apt install librime-dev librime-bin rime-data-luna-pinyin
 ;; 第一次切换输入法时会自动编译一个小模块（需要 gcc 和 make）。
+;; 改了 rime/ 下的设置或换了词库后，M-x rime-deploy 重新部署；
+;; 也可以在终端里：rime_deployer --build ~/.emacs.d/rime /usr/share/rime-data ~/.emacs.d/rime/build
 ;; 想用更好的词库（雾凇拼音 rime-ice），见 README。
 ;;; Code:
 
@@ -27,7 +29,8 @@
     (setq rime-emacs-module-header-root dir))
   (setq default-input-method "rime"
         rime-user-data-dir (expand-file-name "rime/" user-emacs-directory)
-        rime-show-candidate 'posframe
+        ;; WSLg 下 posframe（浮动小窗）可能不显示，用底部回显区显示候选更稳
+        rime-show-candidate (if zk/wsl-p 'minibuffer 'posframe)
         rime-posframe-properties '(:internal-border-width 8)
         rime-inline-ascii-trigger 'shift-l
         rime-disable-predicates

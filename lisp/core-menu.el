@@ -9,6 +9,21 @@
 
 (require 'transient)
 
+;; 有些命令所在的库在用到之前不会加载，transient 遇到这种命令会整个菜单打不开。
+;; 这里给它们包一层：先加载对应的库，再执行。
+(defmacro zk/menu-lazy (name feature command doc)
+  `(defun ,name ()
+     ,doc
+     (interactive)
+     (require ',feature)
+     (call-interactively #',command)))
+
+(zk/menu-lazy zk/clock-out           org-clock org-clock-out             "停止学习计时。")
+(zk/menu-lazy zk/code-rename         eglot     eglot-rename              "重命名符号（需要 clangd 已连上）。")
+(zk/menu-lazy zk/code-actions        eglot     eglot-code-actions        "代码动作 / 自动修复。")
+(zk/menu-lazy zk/code-format         eglot     eglot-format              "格式化。")
+(zk/menu-lazy zk/code-implementation eglot     eglot-find-implementation "跳到实现。")
+
 (defun zk/keys-cheatsheet ()
   "打开快捷键速查表（README 里的表格）。"
   (interactive)
@@ -38,7 +53,7 @@
     ("d" "笔记目录" zk/notes-dired)]
    ["学习与复盘"
     ("t" "开始计时" zk/study-clock-in)
-    ("T" "停止计时" org-clock-out)
+    ("T" "停止计时" zk/clock-out)
     ("w" "本周复盘" zk/weekly-review)
     ("W" "复制本周记录" zk/weekly-copy-row)]
    ["其他"
@@ -60,12 +75,12 @@
     ("." "跳到定义 (M-.)" xref-find-definitions)
     ("?" "查所有引用 (M-?)" xref-find-references)
     ("," "跳回去 (M-,)" xref-go-back)
-    ("i" "跳到实现" eglot-find-implementation)
+    ("i" "跳到实现" zk/code-implementation)
     ("o" "头文件 ⇄ 源文件" ff-find-other-file)]
    ["修改"
-    ("r" "重命名符号" eglot-rename)
-    ("a" "代码动作 / 自动修复" eglot-code-actions)
-    ("f" "格式化" eglot-format)]
+    ("r" "重命名符号" zk/code-rename)
+    ("a" "代码动作 / 自动修复" zk/code-actions)
+    ("f" "格式化" zk/code-format)]
    ["编译与调试"
     ("5" "编译运行 (F5)" zk/c-compile)
     ("6" "重新编译 (F6)" recompile)

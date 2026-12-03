@@ -25,8 +25,19 @@
 
 ;; 边读边记：读书笔记里 C-c n o，左边 PDF、右边笔记；PDF 里按 i 在当前页插入一条笔记，
 ;; 笔记会记住对应页码，之后在笔记里移动光标，PDF 会自动翻到对应位置
+(defun zk/noter-drop-broken-elc ()
+  "删掉 org-noter 编译出的空壳 .elc。
+本机 MELPA 版 org-noter 的 modules/org-noter-pdf.elc 编译后只有一百多字节，
+加载它会报 failed to provide feature；删掉后 Emacs 直接读 .el，功能不受影响。
+包升级后会重新编译出空壳，所以每次启动都检查一下（只是一次文件匹配，很快）。"
+  (dolist (elc (file-expand-wildcards
+                (expand-file-name "org-noter-*/modules/*.elc" package-user-dir)))
+    (when (< (file-attribute-size (file-attributes elc)) 1024)
+      (ignore-errors (delete-file elc)))))
+
 (use-package org-noter
   :init
+  (zk/noter-drop-broken-elc)
   (setq org-noter-notes-search-path (list zk/notes-directory)
         org-noter-always-create-frame nil
         org-noter-doc-split-fraction '(0.55 . 0.45)

@@ -8,7 +8,7 @@
 ;;   3. 用 org-noter 边读 PDF 边记笔记，笔记和 PDF 页码对应，存进 denote 笔记目录。
 ;; 启用：在 init.el 里取消 (require 'tool-papers) 的注释。
 ;;
-;;   C-c n p   搜索文献（打开 PDF / 笔记 / 插入引用）
+;;   C-c p     搜索文献（打开 PDF / 笔记 / 插入引用）
 ;;   PDF 里 i  在当前页插入一条 org-noter 笔记
 ;;; Code:
 
@@ -19,7 +19,7 @@
   "论文 PDF 所在目录。")
 
 (use-package citar
-  :bind ("C-c n p" . citar-open)
+  :bind ("C-c p" . citar-open)
   :init
   (setq citar-bibliography (list zk/bib-file)
         citar-library-paths (list zk/papers-directory)

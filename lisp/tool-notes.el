@@ -403,19 +403,7 @@
       (message "已发布到 %s（%s）。在 Windows 的博客项目里预览、提交即可"
                (abbreviate-file-name target) (if draft "草稿" "公开")))))
 
-;;; ---------------------------------------------------------------------------
-;;; 快捷键
-
-(global-set-key (kbd "C-c n B") #'zk/note-book)
-(global-set-key (kbd "C-c n L") #'zk/note-lab)
-(global-set-key (kbd "C-c n k") #'zk/note-concept)
-(global-set-key (kbd "C-c n t") #'zk/study-clock-in)
-(global-set-key (kbd "C-c n T") #'org-clock-out)
-(global-set-key (kbd "C-c n w") #'zk/weekly-review)
-(global-set-key (kbd "C-c n W") #'zk/weekly-copy-row)
-(global-set-key (kbd "C-c n S") #'zk/notes-sync)
-(global-set-key (kbd "C-c n P") #'zk/blog-publish)
-(global-set-key (kbd "C-c n o") #'org-noter)
+;;; 快捷键：都在 C-c n 菜单里（core-menu.el）
 
 (provide 'tool-notes)
 ;;; tool-notes.el ends here

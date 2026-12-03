@@ -28,7 +28,7 @@
 (use-package multiple-cursors
   :bind (("C->" . mc/mark-next-like-this)
          ("C-<" . mc/mark-previous-like-this)
-         ("C-c m" . mc/mark-all-like-this)))
+         ("C-c M" . mc/mark-all-like-this)))
 
 ;; 行尾多余空格：只清理自己改过的行，不动别人的代码
 (use-package ws-butler

@@ -51,6 +51,9 @@
 (require 'tool-xv6)           ; xv6 实验：一键启动、内核调试、评分
 (require 'tool-systems)       ; 系统学习：man、汇编查看、远程主机
 
+;;; 菜单面板（放在最后，引用上面各模块的命令）
+(require 'core-menu)          ; C-c m / F9 总菜单；C-c n / r / x / s 子菜单
+
 ;;; 以后再开（目前是占位，开之前先看文件里的说明）
 ;; (require 'tool-papers)     ; 论文：Zotero + citar + org-noter
 ;; (require 'tool-mail)       ; 邮件：mu4e + mbsync

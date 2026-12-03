@@ -88,12 +88,7 @@
 
 (defvar zk/xv6-mode-map
   (let ((map (make-sparse-keymap)))
-    (define-key map (kbd "C-c x q") #'zk/xv6-qemu)
-    (define-key map (kbd "C-c x d") #'zk/xv6-debug)
-    (define-key map (kbd "C-c x t") #'zk/xv6-grade)
-    (define-key map (kbd "C-c x k") #'zk/xv6-kill)
-    (define-key map (kbd "C-c x c") #'zk/c-create-compile-commands)
-    (define-key map (kbd "C-c x b") #'zk/xv6-book)
+    (define-key map (kbd "C-c x") #'zk/menu-xv6)   ; xv6 菜单（core-menu.el）
     map))
 
 (define-minor-mode zk/xv6-mode

@@ -1,5 +1,6 @@
 ;;; tool-systems.el --- 系统 / OS 学习工具 -*- lexical-binding: t -*-
 ;;; Commentary:
+;;   C-c s     系统工具菜单（下面这些都在里面）
 ;;   C-c s m   查 man 手册（系统调用、C 库函数：fork、mmap、pthread_create…）
 ;;   C-c s a   rmsbolt：边写 C 代码边看编译出的汇编（像 Compiler Explorer）
 ;;             在汇编窗口里，光标所在行会对应高亮源码，反之亦然
@@ -12,20 +13,15 @@
 ;;; man 手册
 (use-package man
   :ensure nil
-  :bind ("C-c s m" . man)
   :init
   (setq Man-notify-method 'aggressive   ; 打开后直接跳过去
         Man-width-max 100))
 
 ;;; 汇编查看
 (use-package rmsbolt
-  :bind ("C-c s a" . rmsbolt)
   :init
   (setq rmsbolt-asm-format "intel"      ; Intel 语法（课本多用 AT&T 的话改成 "att"）
         rmsbolt-demangle t))
-
-;;; 十六进制
-(global-set-key (kbd "C-c s h") #'hexl-find-file)
 
 ;;; TRAMP：远程编辑
 (use-package tramp

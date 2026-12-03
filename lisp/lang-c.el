@@ -6,6 +6,7 @@
 ;; 写代码：
 ;;   补全自动弹出，候选旁显示文档；停在符号上时底部显示函数签名
 ;;   M-.  跳到定义      M-,  跳回      M-?  查所有引用
+;;   C-c r    写代码菜单（下面这些都在里面，记不住就看着按）
 ;;   C-c r r  重命名    C-c r a  代码动作（自动修复等）   C-c r f  格式化
 ;;   C-c r o  头文件/源文件切换      C-c r d  打开完整文档
 ;;   C-c r c  生成 compile_commands.json（多文件项目跨文件跳转需要它；
@@ -25,12 +26,6 @@
 (use-package eglot
   :ensure nil
   :hook ((c-mode c++-mode c-ts-mode c++-ts-mode) . zk/c-eglot-ensure)
-  :bind (:map eglot-mode-map
-              ("C-c r r" . eglot-rename)
-              ("C-c r a" . eglot-code-actions)
-              ("C-c r f" . eglot-format)
-              ("C-c r i" . eglot-find-implementation)
-              ("C-c r d" . eldoc-doc-buffer))
   :init
   (setq eglot-autoshutdown t
         eglot-sync-connect nil
@@ -363,9 +358,7 @@
   (zk/c-apply-style)
   (zk/c-set-compile-command)
   (zk/c-maybe-hint-compile-commands)
-  (local-set-key (kbd "C-c r o") #'ff-find-other-file)
-  (local-set-key (kbd "C-c r c") #'zk/c-create-compile-commands)
-  (local-set-key (kbd "C-c r g") #'zk/c-gdb)
+  (local-set-key (kbd "C-c r") #'zk/menu-code)   ; 写代码菜单（core-menu.el）
   (local-set-key (kbd "<f5>") #'zk/c-compile))
 
 (add-hook 'c-mode-common-hook #'zk/c-setup)

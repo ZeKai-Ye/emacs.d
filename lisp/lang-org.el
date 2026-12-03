@@ -5,7 +5,7 @@
 ;;   zk/org-directory    ~/notes/org/  日程、待办、收集箱（inbox.org）、学习计时（study.org）
 ;; 整个 ~/notes 是一个私有 git 仓库，两台机器之间同步（见 tool-notes.el）。
 ;;
-;; 快捷键（全局）：
+;; 快捷键（全局；C-c n 会弹出笔记菜单，记不住就看着按）：
 ;;   C-c c      快速记一条：t 待办  i 想法  r 摘录  l 实验日志  s 截止日期
 ;;   C-c a      日程与待办
 ;;   C-c n n    新建笔记          C-c n f   打开/搜索笔记
@@ -101,13 +101,7 @@
 
 ;;; 笔记：denote（纯文本文件，文件名自带日期和标签，不需要数据库）
 (use-package denote
-  :bind (("C-c n n" . denote)
-         ("C-c n f" . denote-open-or-create)
-         ("C-c n l" . denote-link)
-         ("C-c n b" . denote-backlinks)
-         ("C-c n r" . denote-rename-file)
-         ("C-c n s" . zk/notes-search)
-         ("C-c n d" . (lambda () (interactive) (dired zk/notes-directory))))
+  ;; 快捷键都在 C-c n 菜单里（core-menu.el）
   :hook (dired-mode . (lambda ()
                         (when (fboundp 'denote-dired-mode-in-directories)
                           (denote-dired-mode-in-directories))))
@@ -129,7 +123,6 @@
 
 ;;; 日记：每天一个文件，放在笔记目录的 journal/ 下
 (use-package denote-journal
-  :bind ("C-c n j" . denote-journal-new-or-existing-entry)
   :init
   (setq denote-journal-directory (expand-file-name "journal" zk/notes-directory)
         denote-journal-keyword "journal"))

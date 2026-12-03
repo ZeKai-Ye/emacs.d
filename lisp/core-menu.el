@@ -18,7 +18,6 @@
      (require ',feature)
      (call-interactively #',command)))
 
-(zk/menu-lazy zk/noter               org-noter org-noter                 "边读 PDF 边记（org-noter）。")
 (zk/menu-lazy zk/clock-out           org-clock org-clock-out             "停止学习计时。")
 (zk/menu-lazy zk/code-rename         eglot     eglot-rename              "重命名符号（需要 clangd 已连上）。")
 (zk/menu-lazy zk/code-actions        eglot     eglot-code-actions        "代码动作 / 自动修复。")

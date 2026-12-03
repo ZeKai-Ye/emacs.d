@@ -44,6 +44,79 @@
         org-noter-auto-save-last-location t
         org-noter-insert-note-no-questions t))
 
+;; C-c n o 的入口。直接调 org-noter 时，光标必须在带 NOTER_DOCUMENT 的标题下面，
+;; 否则它会弹出 "No document property found" 让你重新选文件（新建读书笔记后光标在文末，
+;; 一按就会这样）。这里先替你找到那个标题；在 PDF 里按则去找关联它的读书笔记。
+(defun zk/noter--same-file-p (a b)
+  (string= (file-truename (expand-file-name a)) (file-truename (expand-file-name b))))
+
+(defun zk/noter--doc-heading (&optional doc)
+  "当前笔记里带 NOTER_DOCUMENT 的标题位置；给了 DOC 就找指向它的那个。"
+  (org-with-wide-buffer
+   (goto-char (point-min))
+   (catch 'found
+     (while (re-search-forward "^[ \t]*:NOTER_DOCUMENT:[ \t]*\\(.+?\\)[ \t]*$" nil t)
+       (when (or (null doc) (zk/noter--same-file-p (match-string 1) doc))
+         (throw 'found (if (org-before-first-heading-p)
+                           (point-min)
+                         (org-back-to-heading t)
+                         (point)))))
+     nil)))
+
+(defun zk/noter--note-for-doc (doc)
+  "笔记目录里关联 DOC 的 org 笔记文件。"
+  (seq-find (lambda (f)
+              (with-temp-buffer
+                (insert-file-contents f)
+                (delay-mode-hooks (org-mode))
+                (zk/noter--doc-heading doc)))
+            (directory-files-recursively zk/notes-directory "\\.org\\'")))
+
+(defun zk/noter--attach-pdf ()
+  "当前笔记还没关联 PDF：选一个，挂到「章节笔记」标题上（没有就新建这个标题）。"
+  (let ((pdf (expand-file-name
+              (read-file-name "这篇笔记对应的 PDF：" nil nil t nil
+                              (lambda (f) (or (file-directory-p f)
+                                              (string-match-p "\\.\\(pdf\\|epub\\)\\'" f)))))))
+    (widen)
+    (goto-char (point-min))
+    (unless (re-search-forward "^\\* 章节笔记" nil t)
+      (goto-char (point-max))
+      (unless (bolp) (insert "\n"))
+      (insert "\n* 章节笔记\n")
+      (forward-line -1))
+    (org-back-to-heading t)
+    (org-entry-put nil "NOTER_DOCUMENT" pdf)
+    (save-buffer)))
+
+(defun zk/noter (&optional arg)
+  "边读 PDF 边记（org-noter）：在读书笔记或 PDF 里都能用，光标在哪都行。"
+  (interactive "P")
+  (require 'org-noter)
+  (cond
+   ;; 已经在会话里，交给 org-noter 自己处理（重新排窗口 / 跳到对应位置）
+   ((bound-and-true-p org-noter--session)
+    (org-noter arg))
+   ((derived-mode-p 'org-mode)
+    (unless (org-entry-get nil "NOTER_DOCUMENT" t)
+      (let ((pos (zk/noter--doc-heading)))
+        (if pos (goto-char pos) (zk/noter--attach-pdf))))
+    (org-noter arg))
+   ((memq major-mode '(pdf-view-mode nov-mode doc-view-mode))
+    (let* ((doc (or buffer-file-name (bound-and-true-p nov-file-name)))
+           (note (and doc (zk/noter--note-for-doc doc))))
+      (cond
+       (note
+        (find-file note)
+        (goto-char (zk/noter--doc-heading doc))
+        (org-noter arg))
+       ((and doc (y-or-n-p "还没有关联这个文件的读书笔记，新建一篇？"))
+        (zk/note-book (read-string "书名 / 教材名：" (file-name-base doc)) (expand-file-name doc))
+        (goto-char (zk/noter--doc-heading doc))
+        (org-noter arg))
+       (t (org-noter arg)))))
+   (t (user-error "在读书笔记或 PDF 里用 C-c n o"))))
+
 ;; 记住每个 PDF 读到哪一页
 (use-package saveplace-pdf-view
   :after pdf-tools

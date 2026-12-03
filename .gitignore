@@ -1,5 +1,7 @@
 # 包和缓存
+/elpa/
 /elpa-*/
+/.cache/
 /eln-cache/
 /package-quickstart.el
 /package-quickstart.elc

@@ -45,6 +45,12 @@
       initial-scratch-message nil
       use-dialog-box nil)
 
+;;; WSLg：鼠标指针大小。Windows 缩放 200% 时，WSLg 里的指针会被放大两次，显得特别大。
+;; 必须在第一个窗口创建前设置；想调大调小，在 ~/.profile 里 export XCURSOR_SIZE=数字
+(when (and (eq system-type 'gnu/linux) (getenv "WSL_DISTRO_NAME"))
+  (unless (getenv "XCURSOR_SIZE") (setenv "XCURSOR_SIZE" "24"))
+  (unless (getenv "XCURSOR_THEME") (setenv "XCURSOR_THEME" "Adwaita")))
+
 ;;; 原生 Windows 的性能参数（WSL / Linux 下不会生效）
 (when (eq system-type 'windows-nt)
   (setq inhibit-compacting-font-caches t

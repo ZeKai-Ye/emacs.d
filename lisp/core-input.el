@@ -12,9 +12,19 @@
 ;; 想用更好的词库（雾凇拼音 rime-ice），见 README。
 ;;; Code:
 
+(defun zk/emacs-module-header-dir ()
+  "找到 emacs-module.h 所在目录（编译 rime 模块需要）。"
+  (seq-find (lambda (d) (and d (file-exists-p (expand-file-name "emacs-module.h" d))))
+            (list "/usr/include" "/usr/local/include"
+                  (expand-file-name "../include" invocation-directory)
+                  (format "/usr/share/emacs/%s/include" emacs-version)
+                  (format "/usr/lib/emacs/%s/include" emacs-version))))
+
 (use-package rime
   :if zk/linux-p
   :init
+  (when-let* ((dir (zk/emacs-module-header-dir)))
+    (setq rime-emacs-module-header-root dir))
   (setq default-input-method "rime"
         rime-user-data-dir (expand-file-name "rime/" user-emacs-directory)
         rime-show-candidate 'posframe

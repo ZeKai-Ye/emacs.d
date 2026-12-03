@@ -29,8 +29,9 @@
     (setq rime-emacs-module-header-root dir))
   (setq default-input-method "rime"
         rime-user-data-dir (expand-file-name "rime/" user-emacs-directory)
-        ;; WSLg 下 posframe（浮动小窗）可能不显示，用底部回显区显示候选更稳
-        rime-show-candidate (if zk/wsl-p 'minibuffer 'posframe)
+        ;; 候选悬浮在光标下方（和代码补全弹窗一样）
+        rime-show-candidate 'posframe
+        rime-posframe-style 'horizontal          ; 横排；想竖排改成 'vertical
         rime-posframe-properties '(:internal-border-width 8)
         rime-inline-ascii-trigger 'shift-l
         rime-disable-predicates
@@ -40,7 +41,14 @@
           rime-predicate-org-latex-mode-p        ; org 的 LaTeX 公式里
           rime-predicate-tex-math-or-command-p)) ; LaTeX 数学环境
   :config
-  (make-directory rime-user-data-dir t))
+  (make-directory rime-user-data-dir t)
+  ;; 候选框配色跟随主题：背景用补全弹窗的颜色，当前候选高亮
+  (with-eval-after-load 'corfu
+    (set-face-attribute 'rime-default-face nil
+                        :background (face-background 'corfu-default nil t)
+                        :foreground (face-foreground 'default nil t))
+    (set-face-attribute 'rime-highlight-candidate-face nil
+                        :inherit 'corfu-current :weight 'bold)))
 
 (use-package posframe)
 
